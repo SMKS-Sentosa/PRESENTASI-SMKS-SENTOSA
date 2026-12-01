@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Berpikir Komputasional SMKS Sentosa</title>
+  <meta name="description" content="Media pembelajaran interaktif Koding dan Kecerdasan Artifisial: berpikir komputasional untuk kelas X SMKS Sentosa.">
+  <meta name="theme-color" content="#0B1221">
+  <link rel="icon" href="icons/logo-96.png" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:ital,wght@0,500;0,700;0,800;1,500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tema.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="school-logo" src="icons/logo-96.png" alt="Logo SMKS Sentosa" width="40" height="40">
+      <div>SMKS Sentosa<small id="brandSub">KKA · Berpikir Komputasional</small></div>
+    </div>
+    <div class="top-progress">
+      <div class="lbl" id="topLbl"></div>
+      <div class="bar" aria-hidden="true"><span id="topBar"></span></div>
+    </div>
+    <button class="icon-btn" id="btnMenu" aria-label="Buka peta belajar">🗺️</button>
+  </header>
+
+  <aside id="sideMap" class="side-map" aria-label="Peta belajar"></aside>
+  <main id="app" class="wrap" tabindex="-1"></main>
+
+  <nav class="bottombar" aria-label="Navigasi level">
+    <button class="btn btn-ghost" id="btnPrev">← Kembali</button>
+    <span class="info" id="stepInfo"></span>
+    <button class="btn btn-primary" id="btnNext">Lanjut →</button>
+  </nav>
+  <div id="toast" aria-live="polite"></div>
+
+  <noscript><p style="padding:20px">Aktifkan JavaScript untuk membuka media pembelajaran ini.</p></noscript>
+
+  <script src="js/ui.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/soal.js"></script>
+  <script src="js/widgets.js"></script>
+  <script src="js/screens/beranda.js"></script>
+  <script src="js/screens/kesiapan.js"></script>
+  <script src="js/screens/pemantik.js"></script>
+  <script src="js/screens/materi.js"></script>
+  <script src="js/screens/praktik.js"></script>
+  <script src="js/screens/lkpd.js"></script>
+  <script src="js/screens/evaluasi.js"></script>
+  <script src="js/screens/refleksi.js"></script>
+  <script>
+    MPI.start();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

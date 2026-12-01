@@ -1,0 +1,150 @@
+/* =========================================================
+   Tema "Buku Catatan & Stabilo" — MPI Bahasa Indonesia
+   Menimpa style.css: nila (indigo) + kuning stabilo,
+   huruf Lexend (judul) & Plus Jakarta Sans (isi),
+   kertas bertitik, kartu bergaris pinggir, tombol kapsul.
+   ========================================================= */
+:root {
+  --bg: #F6F5FB;
+  --surface: #FFFFFF;
+  --surface-2: #F0EEFA;
+  --ink: #1E1B4B;
+  --muted: #5F5B7D;
+  --line: #E1DEF0;
+  --primary: #4338CA;
+  --primary-dark: #312E81;
+  --primary-soft: #E6E4FB;
+  --accent: #DB2777;
+  --accent-soft: #FCE4F0;
+  --hl: #FDE047;            /* kuning stabilo */
+  --hl-soft: #FEF6C3;
+  --margin-line: #F9A8B4;   /* garis pinggir buku tulis */
+  --c3: #7C3AED;
+  --radius: 14px;
+  --shadow: 0 1px 0 rgba(30, 27, 75, .04), 0 8px 24px rgba(30, 27, 75, .06);
+  --shadow-lg: 0 16px 40px rgba(30, 27, 75, .14);
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: "Lexend", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(#D9D6EE 1.1px, transparent 1.2px);
+  background-size: 20px 20px;
+  background-attachment: fixed;
+}
+h1, h2, h3, h4, .brand, .doc .doc-title, .stat b, .ro-num, .q-dots button { font-family: var(--font-head); font-weight: 700; letter-spacing: -.01em; }
+h2 { font-weight: 700; }
+
+/* ---------- efek stabilo ---------- */
+.hl, .hero h1 span, .scr-head h2 {
+  background-image: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);
+  background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.hero h1 span { color: var(--ink); }
+.scr-head h2 { display: inline; }
+
+/* ---------- bilah atas nila ---------- */
+.topbar { background: var(--primary-dark); border-bottom: 0; color: #fff; box-shadow: 0 2px 0 var(--hl); }
+.topbar .brand small, .topbar .top-progress .lbl { color: #C7C4F5; }
+.topbar .bar { background: rgba(255, 255, 255, .18); }
+.topbar .bar > span { background: var(--hl); }
+.topbar .icon-btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); }
+.topbar .school-logo { box-shadow: 0 0 0 2px var(--hl); }
+.guru-pill { background: var(--hl); color: var(--ink); }
+.guru-page .topbar .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .35); }
+
+/* ---------- tombol kapsul ---------- */
+.btn { border-radius: 999px; font-weight: 700; box-shadow: none; border: 2px solid var(--line); }
+.btn:active { transform: scale(.97); box-shadow: none; }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(67, 56, 202, .28); }
+.btn-primary:active { box-shadow: 0 2px 6px rgba(67, 56, 202, .28); }
+.btn-accent { background: var(--hl); border-color: #EAB308; color: var(--ink); box-shadow: none; }
+.btn-ghost { background: #fff; }
+.btn-sm { border-radius: 999px; }
+.bottombar { border-top: 2px solid var(--line); }
+
+/* ---------- kartu seperti kertas buku tulis ---------- */
+.card {
+  border-radius: 10px 14px 14px 10px; border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  background:
+    linear-gradient(90deg, transparent 22px, var(--margin-line) 22px, var(--margin-line) 24px, transparent 24px) left top / 100% 100% no-repeat,
+    var(--surface);
+  padding-left: 40px;
+}
+.card.soft, .card.toc, .card.center, .graph-wrap, .q .card { padding-left: 18px; background: var(--surface-2); }
+.card.center { background: var(--surface); }
+.card h3 { font-size: 1.12rem; }
+.card .num {
+  border-radius: 8px; background: var(--hl); color: var(--ink);
+  font-family: var(--font-head); font-weight: 700; transform: rotate(-4deg);
+  box-shadow: 2px 2px 0 var(--primary-dark);
+}
+.tag { background: var(--primary-soft); color: var(--primary-dark); }
+
+/* ---------- kepala level: sampul buku ---------- */
+.scr-head.banner {
+  border-radius: 6px 16px 16px 6px;
+  border: 0; border-left: 10px solid var(--hue);
+  background: var(--surface);
+  background-image: repeating-linear-gradient(180deg, transparent 0 27px, #EEEDF7 27px 28px);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--hue) 22%, transparent), var(--shadow);
+}
+.scr-head .kicker { border-radius: 4px; letter-spacing: .08em; background: var(--ink) !important; color: #fff !important; }
+.scr-ico { border-radius: 50%; transform: none; background: var(--hl-soft); box-shadow: inset 0 0 0 3px #fff, 0 0 0 2px var(--hl); }
+.scr-head .chip { border-radius: 4px; }
+
+/* ---------- kotak petunjuk ---------- */
+.guide-ico { border-radius: 50%; background: var(--hl); color: var(--ink); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--hl); }
+.bubble { border-radius: 4px 16px 16px 16px; border-width: 1px; }
+.bubble .name { color: var(--primary); font-family: var(--font-head); letter-spacing: .02em; }
+
+/* ---------- pilihan jawaban ---------- */
+.choice { border-radius: 12px; box-shadow: none; border-width: 2px; }
+.choice .key { border-radius: 50%; background: var(--primary-soft); color: var(--primary-dark); }
+.choice.sel { border-color: var(--primary); background: #F1F0FD; box-shadow: none; }
+.choice.sel .key { background: var(--primary); }
+.choice.ok, .choice.bad { box-shadow: none; }
+.q-type { color: var(--accent); }
+.q-stim { border-left-color: var(--hl); background: var(--hl-soft); }
+
+/* ---------- beranda ---------- */
+.hero-doc { border-radius: 6px 14px 14px 6px; border-left: 8px solid var(--primary); transform: rotate(1.2deg); box-shadow: -6px 8px 0 var(--hl), var(--shadow-lg); }
+.hd-tag { background: var(--accent); border-radius: 3px; }
+.hero-steps li.on { background: transparent; color: var(--ink); background-image: linear-gradient(transparent 55%, var(--hl-soft) 55%); }
+.hero-steps li.on .hc { background: var(--primary); border-color: var(--primary); }
+.stat { border-radius: 12px; border-top: 4px solid var(--hl); }
+.stat b { color: var(--primary); }
+.mg { border-radius: 6px 12px 12px 6px; border-top: 1px solid color-mix(in srgb, var(--hue) 25%, var(--line)); border-left: 6px solid var(--hue); background: #fff; }
+.school img { border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--hl); }
+.goal-list li { background: #fff; border: 1px dashed var(--line); }
+
+/* ---------- materi & dokumen ---------- */
+.mbox { border-radius: 8px; border-width: 1px; border-left-width: 5px; }
+.mbox.def { background: var(--primary-soft); border-color: #C7C2F5; border-left-color: var(--primary); }
+.mbox.def .mbox-lbl { color: var(--primary-dark); }
+.mbox.ex { background: var(--hl-soft); border-color: #F6E39A; border-left-color: #EAB308; }
+.mbox.ex .mbox-lbl { color: #854D0E; }
+.toc-item b { border-radius: 6px; background: var(--hl); color: var(--ink); font-family: var(--font-head); }
+.toc-item.game b { background: var(--accent); color: #fff; }
+.doc { border-radius: 4px; box-shadow: 4px 4px 0 var(--line); }
+.doc .doc-title { color: var(--primary-dark); }
+.ro-num { background: var(--ink); border-radius: 50%; }
+.ro-item { border-radius: 10px; box-shadow: none; }
+.tw.k-imperatif, .sw.k-imperatif { background: #DDD9FD; color: var(--primary-dark); }
+.tw.k-temporal, .sw.k-temporal { background: var(--hl); color: var(--ink); }
+.tw.k-teknis, .sw.k-teknis { background: #FBD5E6; color: #9D174D; }
+
+/* ---------- peta samping (layar lebar) ---------- */
+@media (min-width: 1100px) {
+  .side-map { border-radius: 6px 16px 16px 6px; border-left: 6px solid var(--primary); }
+  .side-list button.cur { background: var(--hl-soft); border-color: #F6E39A; }
+  .side-list .ico { border-radius: 50%; }
+}
+.q-dots button.cur { background: var(--hl); border-color: #EAB308; }
+.ind-bar .fill.post { background: var(--primary); }
+.meter .fill { background: var(--primary); }
+.score-ring .val { font-family: var(--font-head); }
+.scr-head .kicker { display: table; margin-bottom: 8px; }
