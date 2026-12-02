@@ -257,7 +257,7 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
 .kpi span{font-size:.8em;color:var(--muted);font-weight:600}
 .badge{align-self:flex-start;display:inline-block;font-size:.75em;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--c);color:#fff}
 .stackbar{display:flex;height:30px;border-radius:8px;overflow:hidden;box-shadow:0 4px 0 var(--line)}
-.stackbar i{display:block;height:100%;transition:width .5s}
+.stackbar i{display:block;height:100%;transition:width .8s ease}
 .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:.82em}
 .legend span{display:flex;align-items:center;gap:8px;color:var(--muted)}
 .legend span i{width:12px;height:12px;border-radius:3px;flex:none}
@@ -317,7 +317,7 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
 .vm{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,2.6vw,32px);max-width:1180px;align-self:center;width:100%;align-items:start}
 .vmdoc{padding:20px 22px;display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--c);max-height:58vh;overflow:auto}
 .vmdoc h3{font-size:.8em;letter-spacing:.1em;text-transform:uppercase;color:var(--d)}
-.vmdoc .vis{font-size:1.05em;font-weight:600;line-height:1.55;margin:0}
+.vmdoc .vmv{font-size:1.05em;font-weight:600;line-height:1.55;margin:0}
 .vmdoc ol{margin:0;padding-left:1.3em;color:var(--muted);font-size:.9em;line-height:1.55;display:flex;flex-direction:column;gap:4px}
 .vmstat{display:flex;flex-direction:column;gap:12px}
 .qt{background:var(--ink);color:#E9EEF4;border-radius:18px;padding:20px 22px;line-height:1.65;box-shadow:0 6px 0 #0E151E;font-size:.98em}
@@ -371,6 +371,44 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
 .lk td:first-child{font-weight:700}
 .lk tr:nth-child(even) td{background:var(--soft)}
 .lk .ya{font-weight:800;color:var(--teal-d)}
+
+/* interaksi tambahan p3 */
+.playbtn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:.85em;box-shadow:0 4px 0 #0E151E;align-self:center}
+.playbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #0E151E}
+.cstep.pulse,.chain .fstep.lit{animation:pulse .6s ease}
+@keyframes pulse{50%{transform:translateY(-8px) scale(1.04)}}
+.prep .point{cursor:pointer}
+.prep .point li{opacity:.3;transition:opacity .3s}
+.prep .point li.on{opacity:1}
+.prep .point .hint{margin-top:auto}
+.vmdoc mark{background:#FDF2DA;color:inherit;border-radius:4px;padding:0 2px;box-shadow:inset 0 -3px 0 var(--yellow)}
+.hlbtn{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-weight:800;font-size:.82em;box-shadow:0 3px 0 var(--line)}
+.hlbtn[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);box-shadow:0 3px 0 var(--yellow-d)}
+.map4 .point{cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .15s}
+.map4 .point:hover{transform:translateY(-3px)}
+.map4 .point[aria-pressed="true"]{background:var(--c);color:#fff}
+.map4 .point[aria-pressed="true"] p{color:#fff}
+.map4 .point[aria-pressed="true"] svg *{stroke:#fff}
+.map4 .point[aria-pressed="true"] .ball{background:#fff;color:var(--d);text-shadow:none}
+.mdet{padding:16px 20px;border-left:8px solid var(--c);display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;max-width:1180px;align-self:center;width:100%}
+.mdet .big2{font-size:clamp(26px,3vw,44px);font-weight:800;color:var(--c);line-height:1;font-variant-numeric:tabular-nums}
+.mdet p{color:var(--muted)}
+.hbc{cursor:pointer;font:inherit;color:inherit;transition:transform .15s}
+.hbc:hover{transform:translateY(-3px)}
+.hbc[aria-pressed="true"]{box-shadow:0 6px 0 var(--d),0 16px 24px -14px rgba(30,42,56,.45);border-color:var(--c)}
+.hbdet{display:flex;flex-direction:column;gap:8px;min-height:6.5em}
+.flipc{perspective:1200px;background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.flipc .in{display:grid;transition:transform .6s;transform-style:preserve-3d;height:100%}
+.flipc.on .in{transform:rotateY(180deg)}
+.flipc .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:24px 22px;display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--c)}
+.flipc .face p{color:var(--muted)}
+.flipc .back{transform:rotateY(180deg);justify-content:center;background:var(--c);color:#fff}
+.flipc .back .data{font-size:clamp(24px,2.8vw,40px);font-weight:800;line-height:1.1}
+.flipc .back p{color:#fff}
+.rt .lk{display:none;margin-top:8px;font-size:.82em;background:var(--soft);border-radius:10px;padding:8px 12px;color:var(--ink)}
+.rt .lk b{color:var(--teal-d)}
+.rt[aria-expanded="true"] .lk{display:block}
+.mile div{cursor:pointer}
 </style>
 </head>
 <body>
@@ -400,13 +438,14 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
   <div class="cyc6 cyc" id="cyc6"></div>
   <div class="posbar"><span>Posisi saat ini</span><span class="trk"><i></i></span><span style="color:var(--teal-d)">Tahap 2 dari 6 · telah melalui Memetakan</span></div>
   <div class="cdet card3d" id="cdet" aria-live="polite"></div>
+  <button class="playbtn" id="playcy">▶ Putar siklus</button>
 </section>
 
 <section class="slide" aria-label="Tahap Persiapan">
   <div class="head"><span class="pill">Tahap Persiapan</span><h2>Membangun <span class="hl">Fondasi</span> Pelaksanaan SPMI</h2><button class="docbtn" data-doc="persiapan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Dokumentasi</button></div>
   <div class="prep cyc">
-    <div class="point card3d"><span class="ball">1</span><h3>Sosialisasi dan membangun komitmen warga sekolah</h3><ul><li>Memberikan pemahaman tentang SPMI</li><li>Membangun kesadaran dan keterlibatan warga sekolah dalam peningkatan mutu pendidikan</li><li>Menumbuhkan komitmen bersama untuk melaksanakan penjaminan mutu secara berkelanjutan</li></ul></div>
-    <div class="point card3d"><span class="ball">2</span><h3>Pembentukan Tim Penjaminan Mutu Pendidikan Sekolah (TPMPS)</h3><ul><li>Membentuk tim sebagai penggerak pelaksanaan SPMI</li><li>Menetapkan personel dan pembagian tugas melalui surat keputusan kepala sekolah</li></ul>
+    <div class="point card3d"><span class="ball">1</span><h3>Sosialisasi dan membangun komitmen warga sekolah</h3><ul><li>Memberikan pemahaman tentang SPMI</li><li>Membangun kesadaran dan keterlibatan warga sekolah dalam peningkatan mutu pendidikan</li><li>Menumbuhkan komitmen bersama untuk melaksanakan penjaminan mutu secara berkelanjutan</li></ul><span class="hint">Ketuk kartu untuk menyorot poin berikutnya</span></div>
+    <div class="point card3d"><span class="ball">2</span><h3>Pembentukan Tim Penjaminan Mutu Pendidikan Sekolah (TPMPS)</h3><ul><li>Membentuk tim sebagai penggerak pelaksanaan SPMI</li><li>Menetapkan personel dan pembagian tugas melalui surat keputusan kepala sekolah</li></ul><span class="hint">Ketuk kartu untuk menyorot poin berikutnya</span>
       <div class="org"><div class="pos top"><b>Penanggung jawab</b>Acep Sundjana Djakaria, S.E., M.M</div><span class="ln"></span>
         <div class="pos top" style="background:var(--d)"><b>Ketua</b>Aditya David Hermawan, S.Tr.I.Kom</div><span class="ln"></span>
         <div class="row"><div class="pos"><b>Sekretaris</b>Tetty Hartiyanti, S.Pd</div><div class="pos"><b>Bendahara</b>Siti Rahayu, S.I.Kom</div><div class="pos"><b>Koordinator</b>Ayi Abdul Muhyi, S.E</div><div class="pos"><b>Anggota</b>Ai Siti Mariam, S.K.M., Gr</div><div class="pos"><b>Auditor internal</b>Deni Alih, M.Pd</div></div></div>
@@ -427,8 +466,8 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
   <div class="head"><span class="pill">Tahap 1 · Menetapkan</span><h2>Visi dan Misi <span class="hl">Sebelum dan Sesudah</span> Review</h2><button class="docbtn" data-doc="visi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Lihat dokumen asli</button></div>
   <div class="vm">
     <div class="vmdoc card3d" id="vmdoc" style="--c:var(--blue);--d:var(--blue-d)">
-      <div class="seg2" id="vmseg"><button data-k="b">Sebelum</button><button data-k="a">Sesudah</button></div>
-      <h3>Visi</h3><p class="vis" id="vmvis"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><div class="seg2" id="vmseg"><button data-k="b">Sebelum</button><button data-k="a">Sesudah</button></div><button class="hlbtn" id="hlbtn" aria-pressed="false">Tandai kata kunci baru</button></div>
+      <h3>Visi</h3><p class="vmv" id="vmvis"></p>
       <h3 id="vmmh">Misi</h3><ol id="vmmis"></ol>
     </div>
     <div class="vmstat">
@@ -440,13 +479,14 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
 </section>
 
 <section class="slide" aria-label="Tahap Memetakan">
-  <div class="head"><span class="pill">Tahap 2 · Memetakan</span><h2>Mengidentifikasi <span class="k">Kondisi Mutu</span> Sekolah</h2><p class="lead">Analisis Rapor Pendidikan</p></div>
-  <div class="map4 cyc">
-    <div class="point card3d"><span class="ball">1</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="6" width="46" height="34" rx="4"/><path d="M35 44v8M24 52h22M35 14v16M28 24l7 7 7-7"/></svg><h3>Mengakses dan mengunduh</h3><p>Mengakses dan mengunduh Rapor Pendidikan sekolah.</p></div>
-    <div class="point card3d"><span class="ball">2</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 48h50"/><rect x="14" y="28" width="9" height="20" rx="2"/><rect x="30" y="16" width="9" height="32" rx="2"/><rect x="46" y="22" width="9" height="26" rx="2"/></svg><h3>Menganalisis capaian</h3><p>Menganalisis capaian setiap indikator pada Rapor Pendidikan.</p></div>
-    <div class="point card3d"><span class="ball">3</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="8" width="44" height="40" rx="4"/><path d="M18 20h20M18 30h12M18 40h16"/><path d="M50 26l6 12h-12z"/><path d="M50 31v3"/></svg><h3>Mengidentifikasi indikator</h3><p>Mengidentifikasi indikator yang memerlukan perhatian dan perbaikan.</p></div>
-    <div class="point card3d"><span class="ball">4</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 50V8M16 10h30l-6 9 6 9H16"/></svg><h3>Menentukan prioritas</h3><p>Menentukan prioritas peningkatan mutu berdasarkan hasil analisis.</p></div>
+  <div class="head"><span class="pill">Tahap 2 · Memetakan</span><h2>Mengidentifikasi <span class="k">Kondisi Mutu</span> Sekolah</h2><p class="lead">Analisis Rapor Pendidikan · ketuk setiap langkah</p></div>
+  <div class="map4 cyc" id="map4">
+    <button class="point card3d"><span class="ball">1</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="6" width="46" height="34" rx="4"/><path d="M35 44v8M24 52h22M35 14v16M28 24l7 7 7-7"/></svg><h3>Mengakses dan mengunduh</h3><p>Mengakses dan mengunduh Rapor Pendidikan sekolah.</p></button>
+    <button class="point card3d"><span class="ball">2</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 48h50"/><rect x="14" y="28" width="9" height="20" rx="2"/><rect x="30" y="16" width="9" height="32" rx="2"/><rect x="46" y="22" width="9" height="26" rx="2"/></svg><h3>Menganalisis capaian</h3><p>Menganalisis capaian setiap indikator pada Rapor Pendidikan.</p></button>
+    <button class="point card3d"><span class="ball">3</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="8" width="44" height="40" rx="4"/><path d="M18 20h20M18 30h12M18 40h16"/><path d="M50 26l6 12h-12z"/><path d="M50 31v3"/></svg><h3>Mengidentifikasi indikator</h3><p>Mengidentifikasi indikator yang memerlukan perhatian dan perbaikan.</p></button>
+    <button class="point card3d"><span class="ball">4</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 50V8M16 10h30l-6 9 6 9H16"/></svg><h3>Menentukan prioritas</h3><p>Menentukan prioritas peningkatan mutu berdasarkan hasil analisis.</p></button>
   </div>
+  <div class="mdet card3d" id="mdet" aria-live="polite"></div>
 </section>
 
 <section class="slide" aria-label="Hasil Pemetaan">
@@ -455,10 +495,11 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
     <div class="dcard card3d" style="--c:var(--teal);--d:var(--teal-d)">
       <span class="sub">Indikator hasil belajar</span>
       <div class="hb">
-        <div class="hbc card3d" style="--c:var(--teal);--d:var(--teal-d)"><span class="lab">A.1 Literasi</span><b>82,22%</b><span class="badge">Baik</span></div>
-        <div class="hbc card3d" style="--c:var(--orange);--d:var(--orange-d)"><span class="lab">A.2 Numerasi</span><b>71,11%</b><span class="badge">Sedang</span></div>
-        <div class="hbc card3d" style="--c:var(--teal);--d:var(--teal-d)"><span class="lab">A.3 Karakter</span><b>62,55</b><span class="badge">Baik</span></div>
+        <button class="hbc card3d" data-k="lit" style="--c:var(--teal);--d:var(--teal-d)"><span class="lab">A.1 Literasi</span><b>82,22%</b><span class="badge">Baik</span></button>
+        <button class="hbc card3d" data-k="num" style="--c:var(--orange);--d:var(--orange-d)"><span class="lab">A.2 Numerasi</span><b>71,11%</b><span class="badge">Sedang</span></button>
+        <button class="hbc card3d" data-k="kar" style="--c:var(--teal);--d:var(--teal-d)"><span class="lab">A.3 Karakter</span><b>62,55</b><span class="badge">Baik</span></button>
       </div>
+      <div class="hbdet" id="hbdet" aria-live="polite"></div>
       <p class="muted" style="font-size:.92em">Sebagian besar indikator telah mencapai kategori baik, sedangkan indikator numerasi masih berada pada kategori sedang.</p>
     </div>
     <div class="dcard card3d" style="--c:var(--blue);--d:var(--blue-d)">
@@ -473,15 +514,16 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
 <section class="slide" aria-label="Alasan Pemilihan Numerasi">
   <div class="head"><span class="pill">Prioritas</span><h2>Alasan Memilih <span class="hl">Numerasi</span> sebagai Prioritas</h2><button class="docbtn" data-doc="lk1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Lampiran LK SPMI</button></div>
   <div class="reasons3 cyc">
-    <div class="point card3d" style="--c:var(--orange);--d:var(--orange-d)"><span class="ball">1</span><h3>Masih kategori sedang</h3><p>Numerasi merupakan indikator yang masih berada pada kategori sedang, dengan 71,11% peserta didik mencapai kompetensi minimum.</p></div>
-    <div class="point card3d" style="--c:var(--teal);--d:var(--teal-d)"><span class="ball">2</span><h3>Hasil belajar lain sudah baik</h3><p>Indikator hasil belajar lainnya, yaitu literasi dan karakter, sudah berada pada kategori baik.</p></div>
-    <div class="point card3d" style="--c:var(--blue);--d:var(--blue-d)"><span class="ball">3</span><h3>Fokus pada yang perlu ditingkatkan</h3><p>Sekolah perlu memusatkan perhatian pada aspek yang paling membutuhkan peningkatan.</p></div>
+    <button class="flipc" style="--c:var(--orange);--d:var(--orange-d)"><span class="in"><span class="face card3d"><span class="ball">1</span><h3>Masih kategori sedang</h3><p>Numerasi merupakan indikator yang masih berada pada kategori sedang, dengan 71,11% peserta didik mencapai kompetensi minimum.</p><span class="hint">Ketuk untuk melihat data ↻</span></span><span class="face back card3d"><span class="data">71,11%</span><p>peserta didik mencapai kompetensi minimum numerasi; 28,89% masih di bawah kompetensi minimum.</p><span class="hint" style="color:#fff">Ketuk untuk kembali ↻</span></span></span></button>
+    <button class="flipc" style="--c:var(--teal);--d:var(--teal-d)"><span class="in"><span class="face card3d"><span class="ball">2</span><h3>Hasil belajar lain sudah baik</h3><p>Indikator hasil belajar lainnya, yaitu literasi dan karakter, sudah berada pada kategori baik.</p><span class="hint">Ketuk untuk melihat data ↻</span></span><span class="face back card3d"><span class="data">82,22% · 62,55</span><p>Capaian literasi dan nilai karakter, keduanya berkategori Baik pada Rapor Pendidikan 2025.</p><span class="hint" style="color:#fff">Ketuk untuk kembali ↻</span></span></span></button>
+    <button class="flipc" style="--c:var(--blue);--d:var(--blue-d)"><span class="in"><span class="face card3d"><span class="ball">3</span><h3>Fokus pada yang perlu ditingkatkan</h3><p>Sekolah perlu memusatkan perhatian pada aspek yang paling membutuhkan peningkatan.</p><span class="hint">Ketuk untuk melihat data ↻</span></span><span class="face back card3d"><span class="data">Aljabar · 53,39</span><p>Domain numerasi dengan nilai terendah, sehingga perbaikan dapat dimulai dari sini.</p><span class="hint" style="color:#fff">Ketuk untuk kembali ↻</span></span></span></button>
   </div>
 </section>
 
 <section class="slide" aria-label="Fokus Permasalahan">
   <div class="head"><span class="pill">Identifikasi Masalah</span><h2>Fokus Permasalahan dan <span class="k">Prioritas Peningkatan Mutu</span></h2></div>
   <div class="focus card3d"><div><span class="lab">Fokus utama</span><h3>Peningkatan kemampuan numerasi peserta didik</h3></div></div>
+  <button class="playbtn" id="playch">▶ Putar alur</button>
   <div class="chain cyc" id="chain">
     <button class="fstep card3d"><span class="ball">1</span><h3>Hasil Rapor Pendidikan</h3><p>Numerasi berada pada kategori sedang (71,11%), sementara literasi dan karakter sudah baik.</p></button>
     <span class="ar" aria-hidden="true">→</span>
@@ -494,10 +536,10 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
 <section class="slide" aria-label="Rencana Tindak Lanjut">
   <div class="head"><span class="pill">Rencana Tindak Lanjut</span><h2>Evaluasi Progres Pelaksanaan <span class="k">Program SPMI</span></h2><p class="lead">Ketuk setiap rencana untuk penjelasan</p></div>
   <div class="rtl4 cyc" id="rtl4">
-    <button class="rt card3d" aria-expanded="false"><span class="ball">1</span><div><h3>Menyelesaikan analisis pemetaan mutu</h3><p>Melengkapi analisis seluruh indikator Rapor Pendidikan sebagai dasar perencanaan.</p></div><span class="chev">›</span></button>
-    <button class="rt card3d" aria-expanded="false"><span class="ball">2</span><div><h3>Mengidentifikasi akar masalah pada indikator numerasi</h3><p>Menelusuri penyebab capaian numerasi, termasuk melalui rincian domain dan level kognitif pada Rapor Pendidikan.</p></div><span class="chev">›</span></button>
-    <button class="rt card3d" aria-expanded="false"><span class="ball">3</span><div><h3>Menentukan strategi dan program peningkatan numerasi</h3><p>Memilih kegiatan perbaikan yang sesuai dengan akar masalah yang ditemukan.</p></div><span class="chev">›</span></button>
-    <button class="rt card3d" aria-expanded="false"><span class="ball">4</span><div><h3>Mengintegrasikan program ke dalam perencanaan sekolah</h3><p>Memasukkan program peningkatan numerasi ke dalam rencana kerja dan anggaran sekolah.</p></div><span class="chev">›</span></button>
+    <button class="rt card3d" aria-expanded="false"><span class="ball">1</span><div><h3>Menyelesaikan analisis pemetaan mutu</h3><p>Melengkapi analisis seluruh indikator Rapor Pendidikan sebagai dasar perencanaan.</p><div class="lk"><b>Dari LK-01:</b> analisis indikator A.2 Numerasi beserta akar masalah A.2.2, D.3.2, D.2.1, dan D.2.3.</div></div><span class="chev">›</span></button>
+    <button class="rt card3d" aria-expanded="false"><span class="ball">2</span><div><h3>Mengidentifikasi akar masalah pada indikator numerasi</h3><p>Menelusuri penyebab capaian numerasi, termasuk melalui rincian domain dan level kognitif pada Rapor Pendidikan.</p><div class="lk"><b>Dari LK-01:</b> akar masalah utama pada A.2.2 Kompetensi domain Aljabar.</div></div><span class="chev">›</span></button>
+    <button class="rt card3d" aria-expanded="false"><span class="ball">3</span><div><h3>Menentukan strategi dan program peningkatan numerasi</h3><p>Memilih kegiatan perbaikan yang sesuai dengan akar masalah yang ditemukan.</p><div class="lk"><b>Dari LK-01:</b> komunitas belajar guru, integrasi numerasi lintas mata pelajaran, serta LKPD dan asesmen numerasi kontekstual.</div></div><span class="chev">›</span></button>
+    <button class="rt card3d" aria-expanded="false"><span class="ball">4</span><div><h3>Mengintegrasikan program ke dalam perencanaan sekolah</h3><p>Memasukkan program peningkatan numerasi ke dalam rencana kerja dan anggaran sekolah.</p><div class="lk"><b>Dari LK-01:</b> kegiatan dipadankan dengan Standar Nasional Pendidikan dan kegiatan ARKAS atau non-ARKAS.</div></div><span class="chev">›</span></button>
   </div>
 </section>
 
@@ -508,7 +550,7 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
       <p>Pelaksanaan SPMI di SMKS Sentosa Cilawu merupakan proses berkelanjutan yang diawali dengan membangun komitmen bersama, menetapkan arah kebijakan mutu melalui review visi dan misi, serta memetakan kondisi mutu sekolah berdasarkan Rapor Pendidikan.</p>
       <p>Hasil pemetaan menunjukkan bahwa numerasi menjadi prioritas peningkatan mutu yang akan ditindaklanjuti melalui perencanaan program yang tepat dan berkelanjutan.</p>
     </div>
-    <div class="mile cyc">
+    <div class="mile cyc" id="mile">
       <div class="card3d">Persiapan dan komitmen<span class="ok">Selesai</span></div>
       <div class="card3d">Menetapkan: review visi dan misi<span class="ok">Selesai</span></div>
       <div class="card3d">Memetakan: analisis Rapor Pendidikan<span class="ok">Selesai</span></div>
@@ -557,9 +599,8 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
     a:{v:'Terwujudnya lulusan SMKS Sentosa Cilawu yang beriman dan berakhlak mulia, kompeten, bernalar kritis, mandiri, inovatif, serta siap bekerja, berwirausaha, dan berkontribusi di masyarakat.',c:'teal',
     m:['Menyelenggarakan pendidikan karakter dan pembiasaan religius untuk membentuk peserta didik yang beriman, berakhlak mulia, disiplin, dan bertanggung jawab','Menyelenggarakan pembelajaran teori dan praktik berbasis kompetensi yang relevan dengan standar serta kebutuhan dunia kerja dan perkembangan teknologi','Memperkuat kemitraan dengan dunia usaha, dunia industri, lembaga pelatihan, dan pemangku kepentingan untuk meningkatkan pengalaman belajar, kompetensi, dan kesiapan kerja peserta didik','Mengembangkan keterampilan komunikasi, termasuk kemampuan berbahasa asing sesuai kebutuhan program keahlian dan peluang kerja, dengan tetap berakar pada nilai budaya bangsa','Menumbuhkan budaya kerja yang sehat, aman, tertib, bersih, kolaboratif, dan berorientasi pada mutu','Mengembangkan kreativitas, kemampuan bernalar kritis, kemandirian, dan jiwa kewirausahaan peserta didik melalui pembelajaran dan pengalaman nyata','Meningkatkan kompetensi dan profesionalisme guru serta tenaga kependidikan secara berkelanjutan sesuai perkembangan ilmu pengetahuan, teknologi, dan kebutuhan dunia kerja']}};
   const vb=[...document.querySelectorAll('#vmseg button')];
-  function showVM(k){const x=VM[k];vb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const d=$('#vmdoc');d.style.setProperty('--c','var(--'+x.c+')');d.style.setProperty('--d','var(--'+x.c+'-d)');
-    $('#vmvis').textContent='\u201C'+x.v+'\u201D';$('#vmmh').textContent='Misi ('+x.m.length+' butir)';$('#vmmis').innerHTML=x.m.map(t=>'<li>'+t+'</li>').join('');d.scrollTop=0;d.classList.remove('fade');void d.offsetWidth;d.classList.add('fade')}
-  vb.forEach(b=>b.onclick=()=>showVM(b.dataset.k));showVM('a');
+  let showVM=function(k){const x=VM[k];vb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const d=$('#vmdoc');d.style.setProperty('--c','var(--'+x.c+')');d.style.setProperty('--d','var(--'+x.c+'-d)');
+    $('#vmvis').textContent='\u201C'+x.v+'\u201D';$('#vmmh').textContent='Misi ('+x.m.length+' butir)';$('#vmmis').innerHTML=x.m.map(t=>'<li>'+t+'</li>').join('');d.scrollTop=0;d.classList.remove('fade');void d.offsetWidth;d.classList.add('fade')};
   /* kategori indikator */
   const CAT=[['Baik',11,'teal',['A.1 Literasi','A.3 Karakter','D.1 Kualitas pembelajaran','D.2 Refleksi dan perbaikan pembelajaran','D.3 Kepemimpinan instruksional','D.4 Iklim keamanan','D.8 Iklim kebinekaan','D.10 Iklim inklusivitas','D.17 Link and match','D.18 Kesiapsiagaan bencana','E.5 Program dan kebijakan']],
     ['Sedang',5,'orange',['A.2 Numerasi','D.6 Iklim kesetaraan gender','E.1 Partisipasi warga sekolah','E.3 Pemanfaatan TIK anggaran','E.7 Indeks fasilitas']],
@@ -570,6 +611,36 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
   showCat(0);
   /* RTL */
   document.querySelectorAll('#rtl4 .rt').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));
+  /* ===== interaksi tambahan ===== */
+  let playT=null;
+  $('#playcy').onclick=()=>{clearInterval(playT);let i=0;const step=()=>{showC(i);cb[i].classList.remove('pulse');void cb[i].offsetWidth;cb[i].classList.add('pulse');i++;if(i>=CY.length){clearInterval(playT);setTimeout(()=>showC(1),1400)}};step();playT=setInterval(step,1400)};
+  document.querySelectorAll('.prep .point').forEach(c=>{const li=[...c.querySelectorAll('li')];let n=0;li[0].classList.add('on');c.onclick=()=>{n=(n+1)%(li.length+1);li.forEach((l,j)=>l.classList.toggle('on',n===li.length||j===n))}});
+  const KW=['berakhlak mulia','beriman','kompeten','siap bekerja','berwirausaha','berkontribusi','berbasis kompetensi','kemitraan','perkembangan teknologi','keterampilan komunikasi','berbahasa asing','berorientasi pada mutu','kewirausahaan','profesionalisme','berkelanjutan','kolaboratif'];
+  let hlOn=false,curVM='a';
+  const mk=t=>{if(!hlOn||curVM!=='a')return t;KW.forEach(k=>{t=t.replace(new RegExp('(?<![A-Za-z])('+k+')(?![A-Za-z])','gi'),'<mark>$1</mark>')});return t};
+  const _showVM=showVM;
+  showVM=function(k){curVM=k;_showVM(k);$('#vmvis').innerHTML=mk($('#vmvis').textContent);[...$('#vmmis').children].forEach(li=>li.innerHTML=mk(li.textContent));$('#hlbtn').disabled=(k!=='a');$('#hlbtn').style.opacity=k==='a'?1:.4};
+  vb.forEach(b=>b.onclick=()=>showVM(b.dataset.k));
+  $('#hlbtn').onclick=()=>{hlOn=!hlOn;$('#hlbtn').setAttribute('aria-pressed',hlOn);showVM(curVM)};
+  showVM('a');
+  const MD=[['16 Juni 2026','Laporan Rapor Pendidikan data 2025 diunduh dan menjadi bahan pemetaan mutu sekolah.'],
+    ['18','indikator utama yang memiliki kategori capaian dianalisis: 11 Baik, 5 Sedang, dan 2 Kurang.'],
+    ['A.2 Numerasi','satu-satunya indikator hasil belajar yang masih berkategori Sedang (71,11%).'],
+    ['Numerasi','ditetapkan sebagai prioritas, dengan akar masalah utama pada domain Aljabar, sejalan dengan Lembar Rekomendasi Prioritas PBD.']];
+  const mb=[...document.querySelectorAll('#map4 .point')];
+  const showM=i=>{press(mb,i);const d=$('#mdet');d.style.setProperty('--c','var(--'+COL[i]+')');d.innerHTML='<span class="big2">'+MD[i][0]+'</span><p>'+MD[i][1]+'</p>';d.classList.remove('fade');void d.offsetWidth;d.classList.add('fade')};
+  mb.forEach((b,i)=>b.onclick=()=>showM(i));showM(0);
+  const HB={lit:{t:'Literasi · sebaran peserta didik',d:[42.22,40,15.56,2.22],n:'Naik 6,66 dari 2024'},num:{t:'Numerasi · sebaran peserta didik',d:[51.11,20,28.89,0],n:'Naik 2,93 dari 2024'},kar:{t:'Karakter · nilai indeks',d:null,n:'Nilai 62,55, naik 10,05 dari 2024'}};
+  const LVL=[['Di atas','var(--green)'],['Mencapai','var(--teal)'],['Di bawah','var(--yellow)'],['Jauh di bawah','var(--red)']];
+  const hbb=[...document.querySelectorAll('.hbc')];
+  const showHB=k=>{hbb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const x=HB[k];
+    $('#hbdet').innerHTML='<span class="sub">'+x.t+'</span>'+(x.d?'<div class="stackbar">'+x.d.map((v,i)=>'<i style="width:0;background:'+LVL[i][1]+'" data-w="'+v+'"></i>').join('')+'</div><div class="legend">'+x.d.map((v,i)=>'<span><i style="background:'+LVL[i][1]+'"></i>'+LVL[i][0]+'<b>'+v.toFixed(2).replace('.',',')+'%</b></span>').join('')+'</div>':'')+'<p class="src">'+x.n+'</p>';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>$('#hbdet').querySelectorAll('.stackbar i').forEach(i=>i.style.width=i.dataset.w+'%')))};
+  hbb.forEach(b=>b.onclick=()=>showHB(b.dataset.k));showHB('num');
+  document.querySelectorAll('.flipc').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+  const chb=[...document.querySelectorAll('#chain .fstep')];
+  $('#playch').onclick=()=>{clearInterval(playT);let i=0;const st=()=>{press(chb,i);chb[i].classList.remove('lit');void chb[i].offsetWidth;chb[i].classList.add('lit');i++;if(i>=chb.length)clearInterval(playT)};st();playT=setInterval(st,1200)};
+  const GO=[2,3,5,1];document.querySelectorAll('#mile > div').forEach((m,i)=>{m.title='Buka slide terkait';m.onclick=()=>go(GO[i])});
   /* dokumentasi */
   const DOCS={persiapan:['Dokumentasi tahap persiapan',[['img/rapat-spmi.jpg','Rapat sosialisasi dan pembentukan komitmen SPMI'],['img/sk-1.jpg','SK Pembentukan TPMPS, halaman 1'],['img/sk-2.jpg','SK Pembentukan TPMPS, lampiran susunan tim']]],
     visi:['Dokumen visi dan misi sebelum review',[['img/visi-before.jpg','Visi, misi, dan tujuan sebelum review']]],
