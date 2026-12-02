@@ -187,6 +187,29 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
 .dots button[aria-current="true"]{background:var(--teal);width:38px}
 #count{color:var(--muted);min-width:3.5em;text-align:right;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.fade{animation:none}*{transition:none!important}}
+
+/* RPP -> fitur */
+.tl{display:flex;height:40px;border-radius:10px;overflow:hidden;box-shadow:0 4px 0 var(--line)}
+.tl button{border:0;color:#fff;font-weight:800;font-size:.78em;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;white-space:nowrap;overflow:hidden;background:var(--c);opacity:.55;transition:opacity .2s;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.tl button[aria-pressed="true"]{opacity:1}
+.tlx{display:flex;justify-content:space-between;font-size:.72em;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-6px}
+.rf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start}
+.rlist{display:flex;flex-direction:column;gap:6px}
+.ritem{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;text-align:left;font-weight:700;font-size:.86em;box-shadow:0 3px 0 var(--line)}
+.ritem .ball{width:26px;height:26px;border-radius:7px;font-size:.75em}
+.ritem small{font-weight:600;color:var(--muted);font-size:.85em}
+.ritem[aria-pressed="true"]{border-color:var(--c);box-shadow:0 3px 0 var(--d)}
+.ritem.dim{opacity:.4}
+.rdet{padding:18px 20px;display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--c)}
+.flow3{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;align-items:stretch}
+.flow3 .from,.flow3 .to{border-radius:12px;padding:12px 14px;font-size:.9em;line-height:1.5}
+.flow3 .from{background:var(--soft)}
+.flow3 .to{background:var(--c);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.flow3 b{display:block;font-size:.72em;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;opacity:.8}
+.flow3 .ar{display:grid;place-items:center;font-weight:800;color:var(--c);font-size:1.4em}
+.how{font-size:.9em;color:var(--muted);line-height:1.6}
+.how b{color:var(--ink)}
+@media (max-width:900px){.rf{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -366,24 +389,44 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
       '</tbody></table></div><p class="note">Sumber: pusat bantuan resmi Claude, Gemini, dan ChatGPT (diakses Desember 2026). Fitur dapat berubah sewaktu-waktu. Claude dipilih karena hasilnya paling sesuai dalam uji coba pembuatan MPI di SMKS Sentosa.</p>'],
     ['Prompt','<p>Prompt yang dipakai pada LK MPI KKA Berpikir Komputasional. Ketuk setiap bagian untuk melihat fungsinya.</p><div class="prompt" id="prompt"></div><div class="segnote" id="segnote" aria-live="polite"></div>'],
     ['Template prompt','<p>Isi bagian bertanda kurung sesuai mata pelajaran dan materi agar dapat dipakai di semua mata pelajaran.</p><div class="tpl" id="tpl"><button class="copy" id="copy">Salin</button>'+TPL+'</div>'],
-    ['Pengembangan fitur','<p>Setiap fitur dibuat untuk mendukung penyampaian materi sesuai langkah dalam RPP.</p><div class="flist cyc">'+
-      '<div class="fitem card3d"><b>Pendahuluan</b>Cek kesiapan dan tes awal sebagai asesmen diagnostik</div>'+
-      '<div class="fitem card3d"><b>Orientasi masalah</b>Pemantik berupa permainan atau kasus nyata</div>'+
-      '<div class="fitem card3d"><b>Materi</b>Subbab materi dengan cek pemahaman dan permainan</div>'+
-      '<div class="fitem card3d"><b>Latihan</b>Aktivitas interaktif sesuai indikator</div>'+
-      '<div class="fitem card3d"><b>Kerja kelompok</b>LKPD digital yang hasilnya dapat diunduh</div>'+
-      '<div class="fitem card3d"><b>Asesmen</b>Evaluasi format AKM dengan rubrik KKTP</div>'+
-      '<div class="fitem card3d"><b>Tindak lanjut</b>Refleksi, remedial, dan pengayaan otomatis</div>'+
-      '<div class="fitem card3d"><b>Guru</b>Mode Guru: rekap nilai, kunci, keselarasan</div></div>'],
+    ['Pengembangan fitur','<p>Fitur MPI KKA disusun dengan menerjemahkan setiap bagian RPP (model Problem Based Learning, 2 × 45 menit) menjadi fitur di MPI. Ketuk tahap waktu atau bagian RPP untuk melihat cara perubahannya.</p><div class="tl" id="tl"></div><div class="tlx"><span>0</span><span>15</span><span>35</span><span>55</span><span>70</span><span>90 menit</span></div><div class="rf"><div class="rlist" id="rlist"></div><div class="rdet card3d" id="rdet" aria-live="polite"></div></div>'],
     ['Uji &amp; revisi','<p>MPI diuji di tiga jenis perangkat yang dipakai di sekolah. Setiap kekurangan pada tampilan, isi materi, atau kunci jawaban dicatat, lalu diperbaiki melalui instruksi lanjutan ke AI hingga hasilnya sesuai harapan.</p><div class="devs cyc">'+
       dev('<rect x="4" y="4" width="56" height="34" rx="3" fill="var(--mint)" stroke="var(--ink)" stroke-width="2.5"/><path d="M24 48h16M32 38v10" stroke="var(--ink)" stroke-width="2.5"/>','PID')+
       dev('<rect x="10" y="8" width="44" height="28" rx="3" fill="var(--mint)" stroke="var(--ink)" stroke-width="2.5"/><path d="M4 42h56l-4 5H8z" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>','Laptop')+
       dev('<rect x="20" y="2" width="24" height="46" rx="5" fill="var(--mint)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="32" cy="41" r="2" fill="var(--ink)"/>','Ponsel')+'</div>']];
+
+  /* RPP -> fitur */
+  const PH=[['Pendahuluan',15,'teal'],['Inti: konsep',20,'blue'],['Inti: latihan',20,'green'],['Inti: kelompok',15,'yellow'],['Penutup',20,'orange']];
+  const RF=[
+    [0,'Identitas dan tujuan pembelajaran','Identitas mapel, CP, dan TP 1.1–1.6 di bagian awal RPP.','Beranda: identitas, TP, dan peta belajar 9 level','TP ditulis di Beranda, lalu setiap level diberi label indikator yang diukurnya sehingga siswa tahu tujuan tiap kegiatan.'],
+    [0,'Asesmen diagnostik','Kegiatan pendahuluan: mengecek kesiapan dan pengetahuan awal siswa.','Level 1 · Cek Kesiapan dan tes awal','Pertanyaan diagnostik di RPP dijadikan kuis otomatis yang langsung memberi umpan balik dan materi Pojok Ingat Lagi.'],
+    [0,'Orientasi masalah (sintaks PBL 1)','Guru menyajikan masalah nyata: robot pengantar obat di klinik.','Level 2 · Misi Robot Obat','Masalah pemantik diubah menjadi permainan: siswa menyusun blok maju(), belok_kiri(), dan belok_kanan() untuk mengantar obat.'],
+    [1,'Materi pembelajaran','Konsep berpikir komputasional dan empat fondasinya.','Level 3 · Materi 8 subbab','Uraian materi di RPP dipecah menjadi subbab singkat, masing-masing diakhiri cek pemahaman dan permainan mengelompokkan fondasi.'],
+    [2,'Membimbing penyelidikan (sintaks PBL 3)','Latihan dekomposisi, pengenalan pola, abstraksi, dan algoritma (TP 1.3–1.6).','Level 4–6 · Pecah Masalah, Pola & Abstraksi, Susun Algoritma','Setiap TP diberi satu aktivitas interaktif dengan konteks klinik, sehingga guru dapat membimbing siswa per indikator.'],
+    [3,'Mengorganisasi kelompok dan menyajikan hasil (sintaks PBL 2 dan 4)','Siswa berdiskusi dalam kelompok lalu mempresentasikan hasil.','Level 7 · LKPD Kelompok digital','LKPD kertas diubah menjadi LKPD digital dengan tiga pilihan kasus; hasilnya diunduh sebagai gambar dan ditampilkan di PID.'],
+    [4,'Asesmen sumatif','Evaluasi dengan rubrik KKTP, ketuntasan nilai ≥ 61.','Level 8 · Evaluasi 10 soal AKM','Soal evaluasi dan rubrik KKTP dimasukkan ke MPI sehingga nilai dan skor per aspek dihitung otomatis.'],
+    [4,'Refleksi dan tindak lanjut (sintaks PBL 5)','Menganalisis proses belajar, lalu remedial atau pengayaan.','Level 9 · Refleksi, remedial, dan pengayaan','Hasil evaluasi menentukan tindak lanjut secara otomatis: remedial untuk yang belum tuntas, pengayaan robot Lantai 3 untuk yang sudah.'],
+    [null,'Peran guru dan penilaian','Alokasi waktu, kunci jawaban, rekap nilai, dan keselarasan dengan KKTP.','Mode Guru','Bagian RPP untuk guru dikumpulkan di Mode Guru: saran alur 90 menit, rekap nilai (CSV), kunci dan pembahasan, serta tabel keselarasan KKTP.']];
+  const PC=['teal','blue','green','yellow','orange'];
+  function initRF(){
+    const tl=$('#tl'),rl=$('#rlist'),tb=[],rb=[];if(!tl)return;
+    PH.forEach((ph,i)=>{const b=document.createElement('button');b.style.flex=ph[1];b.style.setProperty('--c','var(--'+ph[2]+')');b.textContent=ph[0];b.onclick=()=>pickPh(i);tl.append(b);tb.push(b)});
+    RF.forEach((r,i)=>{const c=r[0]==null?'red':PC[r[0]];const b=document.createElement('button');b.className='ritem';b.style.setProperty('--c','var(--'+c+')');b.style.setProperty('--d','var(--'+c+'-d)');
+      b.innerHTML='<span class="ball">'+(i+1)+'</span><span>'+r[1]+'</span><small>'+(r[0]==null?'Guru':PH[r[0]][0].split(':')[0])+'</small>';b.onclick=()=>pick(i);rl.append(b);rb.push(b)});
+    function pickPh(k){tb.forEach((b,j)=>b.setAttribute('aria-pressed',j===k));rb.forEach((b,j)=>b.classList.toggle('dim',RF[j][0]!==k));const f=RF.findIndex(r=>r[0]===k);if(f>=0)pick(f,true)}
+    function pick(i,keep){const r=RF[i],c=r[0]==null?'red':PC[r[0]];rb.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+      if(!keep){rb.forEach(b=>b.classList.remove('dim'));tb.forEach((b,j)=>b.setAttribute('aria-pressed',j===r[0]))}
+      const d=$('#rdet');d.style.setProperty('--c','var(--'+c+')');d.style.setProperty('--d','var(--'+c+'-d)');
+      d.innerHTML='<span class="sub">'+(r[0]==null?'Untuk guru':PH[r[0]][0]+' · '+PH[r[0]][1]+' menit')+'</span><h3 style="font-size:1.2em">'+r[1]+'</h3><div class="flow3"><div class="from"><b>Dari RPP</b>'+r[2]+'</div><div class="ar">→</div><div class="to"><b>Menjadi fitur</b>'+r[3]+'</div></div><p class="how"><b>Caranya:</b> '+r[4]+'</p>';
+      d.classList.remove('fade');void d.offsetWidth;d.classList.add('fade')}
+    pick(0);
+  }
   const pt=$('#ptabs'),ptBtns=[];
   PTABS.forEach((t,i)=>{const b=el('button','tab',t[0]);b.setAttribute('role','tab');b.onclick=()=>showPT(i);pt.append(b);ptBtns.push(b)});
   function showPT(i){
     press(ptBtns,i,'aria-selected');const p=$('#ppane');p.innerHTML=PTABS[i][1];p.classList.remove('fade');void p.offsetWidth;p.classList.add('fade');
     if(i===1){const pr=$('#prompt'),sb=[];pr.append('“');SEGS.forEach((s,k)=>{const b=el('button','seg',s[0]);setc(b,k);b.onclick=()=>{press(sb,k);$('#segnote').innerHTML='<b>'+s[1]+':</b> '+s[2]};pr.append(b,' ');sb.push(b)});pr.append('”');sb[0].click()}
+    if(i===3)initRF();
     if(i===2){$('#copy').onclick=async e=>{const t=$('#tpl').innerText.replace(/^Salin\s*/,'');try{await navigator.clipboard.writeText(t);e.target.textContent='Tersalin'}catch(_){const r=document.createRange();r.selectNodeContents($('#tpl'));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent='Teks dipilih'}}}
   }
   showPT(0);
