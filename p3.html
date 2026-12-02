@@ -359,6 +359,18 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
 .mile .nx{margin-left:auto;font-size:.75em;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--yellow);color:var(--ink)}
 @media (max-width:1000px){.cyc6{grid-template-columns:repeat(3,minmax(0,1fr))}.cstep::after{content:none}.map4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){.prep,.vm,.flow3s,.reasons3,.closing,.hb{grid-template-columns:1fr}.chain{grid-template-columns:1fr}.chain .ar{transform:rotate(90deg)}}
+
+.lkt{display:flex;gap:6px;flex-wrap:wrap}
+.lkt button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;font-weight:800;font-size:.85em;color:var(--muted);box-shadow:0 3px 0 var(--line)}
+.lkt button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 3px 0 var(--teal-d)}
+.lkmeta{font-size:.82em;color:var(--muted)}
+.lkwrap{overflow-x:auto;border-radius:12px;border:1.5px solid var(--line)}
+table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.45}
+.lk th{background:var(--ink);color:#fff;text-align:left;padding:9px 10px;font-weight:800;vertical-align:bottom}
+.lk td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink)}
+.lk td:first-child{font-weight:700}
+.lk tr:nth-child(even) td{background:var(--soft)}
+.lk .ya{font-weight:800;color:var(--teal-d)}
 </style>
 </head>
 <body>
@@ -459,7 +471,7 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
 </section>
 
 <section class="slide" aria-label="Alasan Pemilihan Numerasi">
-  <div class="head"><span class="pill">Prioritas</span><h2>Alasan Memilih <span class="hl">Numerasi</span> sebagai Prioritas</h2><button class="docbtn" data-doc="lk1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Lampiran LK 1 SPMI</button></div>
+  <div class="head"><span class="pill">Prioritas</span><h2>Alasan Memilih <span class="hl">Numerasi</span> sebagai Prioritas</h2><button class="docbtn" data-doc="lk1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Lampiran LK SPMI</button></div>
   <div class="reasons3 cyc">
     <div class="point card3d" style="--c:var(--orange);--d:var(--orange-d)"><span class="ball">1</span><h3>Masih kategori sedang</h3><p>Numerasi merupakan indikator yang masih berada pada kategori sedang, dengan 71,11% peserta didik mencapai kompetensi minimum.</p></div>
     <div class="point card3d" style="--c:var(--teal);--d:var(--teal-d)"><span class="ball">2</span><h3>Hasil belajar lain sudah baik</h3><p>Indikator hasil belajar lainnya, yaitu literasi dan karakter, sudah berada pada kategori baik.</p></div>
@@ -561,11 +573,27 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
   /* dokumentasi */
   const DOCS={persiapan:['Dokumentasi tahap persiapan',[['img/rapat-spmi.jpg','Rapat sosialisasi dan pembentukan komitmen SPMI'],['img/sk-1.jpg','SK Pembentukan TPMPS, halaman 1'],['img/sk-2.jpg','SK Pembentukan TPMPS, lampiran susunan tim']]],
     visi:['Dokumen visi dan misi sebelum review',[['img/visi-before.jpg','Visi, misi, dan tujuan sebelum review']]],
-    lk1:['Lampiran LK 1 SPMI',[[null,'LK 1 SPMI']]]};
+    lk1:['Lampiran LK SPMI SMKS Sentosa Cilawu',null]};
+  const LK01=[["A.2 Kemampuan numerasi · 71,11% · Sedang · Turun 5,00% dari tahun 2024", "A.2.2 Kompetensi pada domain Aljabar. Kemampuan memahami aljabar menjadi bagian penting dari kemampuan numerasi siswa.", "Peningkatan kompetensi guru untuk memperkuat numerasi, khususnya domain aljabar.", "Melaksanakan diskusi/komunitas belajar guru untuk mempelajari materi aljabar, menyusun contoh soal numerasi kontekstual, dan berbagi strategi pembelajaran yang sesuai dengan karakteristik siswa SMK.", "Ya", "Standar Proses dan Standar Pendidik dan Tenaga Kependidikan", "04:06:13 · Peningkatan kompetensi guru untuk memperkuat numerasi"], ["", "D.3.2 Pengelolaan kurikulum satuan pendidikan. Pengelolaan kurikulum perlu mendukung kualitas pembelajaran numerasi.", "Integrasi numerasi dalam pembelajaran intrakurikuler lintas mata pelajaran.", "Guru matematika bersama guru produktif dan mata pelajaran lain mengintegrasikan konteks numerasi SMK, seperti perhitungan bahan, biaya, persentase, pengukuran, tabel, grafik, dan data ke dalam tujuan serta aktivitas pembelajaran.", "Tidak", "Standar Isi, Standar Proses, dan Standar Pengelolaan", "Kegiatan non-ARKAS: integrasi numerasi dalam pembelajaran rutin"], ["", "D.2.1 Belajar tentang pembelajaran. Penguatan pengetahuan dan keterampilan mengajar guru diperlukan untuk mendukung pembelajaran numerasi.", "Pelaksanaan komunitas belajar guru untuk perencanaan dan refleksi pembelajaran numerasi.", "Komunitas belajar dilaksanakan secara berkala, minimal satu kali setiap bulan, untuk membahas kebutuhan numerasi siswa, menelaah hasil asesmen, menyusun LKPD/soal kontekstual, serta merencanakan tindak lanjut pembelajaran.", "Tidak", "Standar Pendidik dan Tenaga Kependidikan serta Standar Proses", "Kegiatan non-ARKAS: komunitas belajar internal sekolah"], ["", "D.2.3 Penerapan praktik inovatif. Refleksi dan inovasi pembelajaran diperlukan agar strategi pembelajaran numerasi semakin efektif.", "Pengembangan dan pelaksanaan kegiatan numerasi kontekstual serta asesmen berkala.", "Menyusun dan menggunakan LKPD/lembar latihan numerasi berbasis konteks keahlian SMK; melaksanakan asesmen diagnostik awal dan asesmen akhir; merekap hasil; serta memberikan pendampingan kepada siswa yang belum mencapai target.", "Ya", "Standar Proses, Standar Penilaian, dan Standar Sarana dan Prasarana", "05:08:08 · Pengembangan kegiatan literasi dan numerasi"]];
+  const LK02=[["A.2 Kemampuan numerasi – domain Aljabar", "Rencana: diskusi/komunitas belajar guru untuk penguatan materi aljabar dan penyusunan soal numerasi kontekstual.", "Guru sasaran mengikuti kegiatan; tersedia bahan diskusi dan contoh soal/LKPD aljabar kontekstual.", "Diisi setelah kegiatan dilaksanakan.", "Bandingkan hasil asesmen awal dan akhir; revisi materi/strategi berdasarkan kesulitan siswa."], ["A.2 Kemampuan numerasi – integrasi lintas mata pelajaran", "Rencana: guru mengintegrasikan numerasi pada pembelajaran matematika, produktif, dan mata pelajaran terkait.", "Tersedia perangkat/aktivitas pembelajaran yang memuat konteks numerasi; minimal satu aktivitas numerasi terencana per mata pelajaran sasaran setiap periode yang disepakati.", "Diisi setelah kegiatan dilaksanakan.", "Tinjau contoh pekerjaan siswa dan hasil observasi; perluas praktik yang efektif."], ["A.2 Kemampuan numerasi – komunitas belajar dan refleksi", "Rencana: komunitas belajar internal minimal satu kali setiap bulan untuk menelaah asesmen, LKPD, dan strategi pembelajaran.", "Terlaksana pertemuan berkala dan tersedia notula, daftar hadir, perangkat/soal, serta rencana tindak lanjut.", "Diisi setelah kegiatan dilaksanakan.", "Gunakan hasil refleksi untuk memperbaiki perencanaan pembelajaran bulan berikutnya."], ["A.2 Kemampuan numerasi – asesmen dan pendampingan", "Rencana: asesmen diagnostik awal, latihan numerasi kontekstual, asesmen akhir, dan pendampingan siswa yang membutuhkan.", "Seluruh kelas/siswa sasaran mengikuti asesmen; hasil awal-akhir terdokumentasi; siswa yang belum mencapai target memperoleh tindak lanjut.", "Diisi setelah kegiatan dilaksanakan.", "Analisis perubahan capaian; tetapkan tindak lanjut dan target perbaikan pada RKT berikutnya."]];
   const modal=$('#modal');let last=null;
   document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>{const d=DOCS[b.dataset.doc];last=b;$('#mtitle').textContent=d[0];
+    if(!d[1]){renderLK();modal.hidden=false;$('#mclose').focus();return}
     $('#mgal').innerHTML=d[1].map(x=>x[0]?'<figure><img src="'+x[0]+'" alt="'+x[1]+'" style="aspect-ratio:auto;max-height:68vh;object-fit:contain;background:var(--soft)"><figcaption>'+x[1]+'</figcaption></figure>':'<div class="ph">'+x[1]+'<br>(menyusul)</div>').join('');modal.hidden=false;$('#mclose').focus()});
-  const closeM=()=>{modal.hidden=true;if(last)last.focus()};
+
+  function renderLK(){
+    const g=$('#mgal');g.style.display='block';
+    const t=k=>{const r1=k==='1';
+      const head=r1?['Indikator prioritas','Akar masalah','Kegiatan benahi','Penjelasan implementasi','Biaya','Standar Nasional Pendidikan','Kode dan kegiatan ARKAS']:['Indikator yang dibenahi','Kegiatan','Target keberhasilan','Realisasi dan analisis','Refleksi dan tindak lanjut'];
+      const rows=r1?LK01:LK02;
+      g.innerHTML='<div style="display:flex;flex-direction:column;gap:12px"><div class="lkt"><button data-k="1">LK-01 · Rencana Kerja Tahunan (RKT)</button><button data-k="2">LK-02 · Evaluasi dan Pengendalian</button></div>'+
+        '<p class="lkmeta">'+(r1?'SMKS Sentosa Cilawu · NPSN 20276131 · disusun berdasarkan Perencanaan Berbasis Data (PBD)':'SMKS Sentosa Cilawu · Kabupaten Garut, Jawa Barat · realisasi diisi setelah kegiatan dilaksanakan')+'</p>'+
+        '<div class="lkwrap"><table class="lk"><thead><tr><th>No</th>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+
+        rows.map((r,i)=>'<tr><td>'+(r1?(i?'':'1'):(i+1))+'</td>'+r.map((c,j)=>'<td'+(r1&&j===4&&c==='Ya'?' class="ya"':'')+'>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>';
+      g.querySelectorAll('.lkt button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k===k);b.onclick=()=>t(b.dataset.k)})};
+    t('1');
+  }
+  const closeM=()=>{modal.hidden=true;$('#mgal').style.display='';if(last)last.focus()};
   $('#mclose').onclick=closeM;modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
   /* navigasi */
   const deck=$('#deck'),slides=[...deck.children],dots=$('#dots');let cur=0;
@@ -576,6 +604,29 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
   $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
   addEventListener('keydown',e=>{if(!modal.hidden){if(e.key==='Escape')closeM();return}if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
   $('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+})();
+</script>
+<script>
+/* Huruf kapital judul yang seragam (gaya judul bahasa Indonesia) */
+(function(){
+  const SMALL=new Set(['dan','di','ke','dari','yang','untuk','dengan','pada','sebagai','atau','serta','melalui','terhadap','dalam','oleh','bagi','per','para','tentang','tanpa','agar','karena','hingga','antar','atas','akan','sejak','kepada','secara']);
+  const ALL='h3, .card h2, .tab, .stage .t, .ritem > span:nth-child(2), .lkt button, .seg2 button, .chip, .lv, .catbar button, .pos b';
+  const DIRECT='.cstep, .rbtn, .rbtn2, .hrow > div, .dev, .mile > div, .vrow';
+  function tc(str,first){
+    return str.replace(/(^|[\s(\/–-])([A-Za-zÀ-ÿ][\wÀ-ÿ'’]*)/g,(m,pre,w,off)=>{
+      const isFirst=first&&off===0&&pre==='';
+      if(/[A-Z].*[A-Z]|\d/.test(w)||/[A-Z]/.test(w.slice(1)))return m;
+      const lw=w.toLowerCase();
+      if(!isFirst&&SMALL.has(lw)&&pre!=='('&&pre!=='/')return pre+lw;
+      return pre+w.charAt(0).toUpperCase()+w.slice(1);
+    });
+  }
+  function fixText(n,first){const t=n.nodeValue;if(!t||!t.trim())return first;const lead=t.match(/^\s*/)[0];const nv=lead+tc(t.slice(lead.length),first);if(nv!==t)n.nodeValue=nv;return false}
+  function walk(el){let first=true;const it=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('code,.ball,.st,.chev,.sub,small')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let n;while((n=it.nextNode()))first=fixText(n,first)}
+  function direct(el){let first=true;el.childNodes.forEach(n=>{if(n.nodeType===3)first=fixText(n,first)})}
+  function run(){document.querySelectorAll(ALL).forEach(walk);document.querySelectorAll(DIRECT).forEach(direct)}
+  let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;run()})}).observe(document.body,{childList:true,subtree:true});
+  run();
 })();
 </script>
 </body>

@@ -493,5 +493,28 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
 })();
 </script>
 
+<script>
+/* Huruf kapital judul yang seragam (gaya judul bahasa Indonesia) */
+(function(){
+  const SMALL=new Set(['dan','di','ke','dari','yang','untuk','dengan','pada','sebagai','atau','serta','melalui','terhadap','dalam','oleh','bagi','per','para','tentang','tanpa','agar','karena','hingga','antar','atas','akan','sejak','kepada','secara']);
+  const ALL='h3, .card h2, .tab, .stage .t, .ritem > span:nth-child(2), .lkt button, .seg2 button, .chip, .lv, .catbar button, .pos b';
+  const DIRECT='.cstep, .rbtn, .rbtn2, .hrow > div, .dev, .mile > div, .vrow';
+  function tc(str,first){
+    return str.replace(/(^|[\s(\/–-])([A-Za-zÀ-ÿ][\wÀ-ÿ'’]*)/g,(m,pre,w,off)=>{
+      const isFirst=first&&off===0&&pre==='';
+      if(/[A-Z].*[A-Z]|\d/.test(w)||/[A-Z]/.test(w.slice(1)))return m;
+      const lw=w.toLowerCase();
+      if(!isFirst&&SMALL.has(lw)&&pre!=='('&&pre!=='/')return pre+lw;
+      return pre+w.charAt(0).toUpperCase()+w.slice(1);
+    });
+  }
+  function fixText(n,first){const t=n.nodeValue;if(!t||!t.trim())return first;const lead=t.match(/^\s*/)[0];const nv=lead+tc(t.slice(lead.length),first);if(nv!==t)n.nodeValue=nv;return false}
+  function walk(el){let first=true;const it=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('code,.ball,.st,.chev,.sub,small')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let n;while((n=it.nextNode()))first=fixText(n,first)}
+  function direct(el){let first=true;el.childNodes.forEach(n=>{if(n.nodeType===3)first=fixText(n,first)})}
+  function run(){document.querySelectorAll(ALL).forEach(walk);document.querySelectorAll(DIRECT).forEach(direct)}
+  let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;run()})}).observe(document.body,{childList:true,subtree:true});
+  run();
+})();
+</script>
 </body>
 </html>
