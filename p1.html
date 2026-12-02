@@ -421,7 +421,7 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
   const DOCS={
     proses:['Dokumentasi proses pembuatan MPI',[['img/proses1.jpg','Pembuatan dan pengujian MPI'],['img/proses2.jpg','Mode Guru MPI ditampilkan di PID']]],
     sosialisasi:['Dokumentasi sosialisasi PID dan MPI',[['img/sos1.jpg','Demonstrasi MPI di PID'],['img/sos2.jpg','Guru mengikuti sosialisasi']]],
-    ujicoba:['Dokumentasi uji coba MPI kepada siswa',[[null,'Foto uji coba 1'],[null,'Foto uji coba 2'],[null,'Foto uji coba 3']]]};
+    ujicoba:['Dokumentasi uji coba MPI kepada siswa',[['img/uji1.jpg','Siswa mengakses MPI melalui ponsel'],['img/uji2.jpg','MPI KKA ditampilkan di PID selama uji coba']]]};
   const modal=$('#modal');let lastBtn=null;
   document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>{const d=DOCS[b.dataset.doc];lastBtn=b;$('#mtitle').textContent=d[0];
     $('#mgal').innerHTML=d[1].map(x=>x[0]?'<figure><img src="'+x[0]+'" alt="'+x[1]+'"><figcaption>'+x[1]+'</figcaption></figure>':'<div class="ph">'+x[1]+'<br>(menyusul)</div>').join('');
