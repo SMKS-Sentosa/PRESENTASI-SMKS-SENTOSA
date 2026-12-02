@@ -69,7 +69,7 @@ footer{text-align:center;color:var(--muted);font-weight:600;font-size:.85em}
   </header>
   <div class="grid">
     <button class="card" data-open="presentasi-1">
-      <div class="thumb" style="background-image:url(img/thumb-p1.jpg)" role="img" aria-label="Cover presentasi 1"></div>
+      <div class="thumb" style="background-image:url(img/thumb-p1.jpg?v=20261202b)" role="img" aria-label="Cover presentasi 1"></div>
       <div class="body">
         <span class="num"><b>1</b>Presentasi 1</span>
         <h2>Pelaksanaan Digitalisasi melalui Pengembangan MPI, Penggunaan PID, dan Pemanfaatan Ruang Murid</h2>
@@ -78,7 +78,7 @@ footer{text-align:center;color:var(--muted);font-weight:600;font-size:.85em}
       </div>
     </button>
     <button class="card" data-open="presentasi-2">
-      <div class="thumb" style="background-image:url(img/thumb-p2.jpg)" role="img" aria-label="Cover presentasi 2"></div>
+      <div class="thumb" style="background-image:url(img/thumb-p2.jpg?v=20261202b)" role="img" aria-label="Cover presentasi 2"></div>
       <div class="body">
         <span class="num"><b>2</b>Presentasi 2</span>
         <h2>Implementasi RTL Pasca Bimtek</h2>
@@ -106,7 +106,8 @@ footer{text-align:center;color:var(--muted);font-weight:600;font-size:.85em}
 
 <script>
 (function(){
-  const PRES={'presentasi-1':'p1.html','presentasi-2':'p2.html'};
+  const VER='20261202b';
+  const PRES={'presentasi-1':'p1.html?v='+VER,'presentasi-2':'p2.html?v='+VER};
   const viewer=document.getElementById('viewer'),frame=document.getElementById('vframe'),home=document.getElementById('home'),hub=document.getElementById('hub');
   function show(){
     const key=location.hash.slice(1),src=PRES[key];
