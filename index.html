@@ -86,15 +86,15 @@ footer{text-align:center;color:var(--muted);font-weight:600;font-size:.85em}
         <span class="go">Buka presentasi →</span>
       </div>
     </button>
-    <div class="card soon" aria-disabled="true">
-      <div class="thumb empty"><span>Segera hadir</span></div>
+    <button class="card" data-open="presentasi-3">
+      <div class="thumb" style="background-image:url(img/thumb-p3.jpg?v=20261202c)" role="img" aria-label="Cover presentasi 3"></div>
       <div class="body">
         <span class="num"><b>3</b>Presentasi 3</span>
-        <h2>Judul presentasi 3</h2>
-        <p>Isi presentasi akan ditambahkan.</p>
-        <span class="go">Segera hadir</span>
+        <h2>Progres Pelaksanaan SPMI SMKS Sentosa Cilawu</h2>
+        <p>Siklus SPMI: persiapan, review visi dan misi, pemetaan Rapor Pendidikan, dan prioritas numerasi.</p>
+        <span class="go">Buka presentasi →</span>
       </div>
-    </div>
+    </button>
   </div>
   <footer>SMKS Sentosa · Tindak Lanjut Bimtek BOS Kinerja</footer>
 </main>
@@ -106,8 +106,8 @@ footer{text-align:center;color:var(--muted);font-weight:600;font-size:.85em}
 
 <script>
 (function(){
-  const VER='20261202b';
-  const PRES={'presentasi-1':'p1.html?v='+VER,'presentasi-2':'p2.html?v='+VER};
+  const VER='20261202c';
+  const PRES={'presentasi-1':'p1.html?v='+VER,'presentasi-2':'p2.html?v='+VER,'presentasi-3':'p3.html?v='+VER};
   const viewer=document.getElementById('viewer'),frame=document.getElementById('vframe'),home=document.getElementById('home'),hub=document.getElementById('hub');
   function show(){
     const key=location.hash.slice(1),src=PRES[key];
