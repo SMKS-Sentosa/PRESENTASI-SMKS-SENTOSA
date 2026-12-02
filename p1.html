@@ -211,23 +211,11 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
 .how b{color:var(--ink)}
 @media (max-width:900px){.rf{grid-template-columns:1fr}}
 
-/* ruang murid */
-.rm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,40px);max-width:1150px;align-self:center;width:100%;align-items:start}
-.rmhouse{padding:clamp(18px,2.6vw,28px);display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--teal)}
-.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.rooms span{font-size:.72em;font-weight:700;text-align:center;padding:8px 4px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.rooms span.on{background:var(--teal);color:#fff;box-shadow:0 3px 0 var(--teal-d)}
-.res3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.rbtn2{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;font-weight:800;font-size:.82em;box-shadow:0 3px 0 var(--line);display:flex;flex-direction:column;align-items:center;gap:6px}
-.rbtn2 svg{width:34px;height:34px}
-.rbtn2[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 3px 0 var(--d)}
-.rbtn2[aria-pressed="true"] svg *{stroke:#fff}
-.rmnote{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:.9em;min-height:3.4em;line-height:1.55}
-.steps8{display:flex;flex-direction:column;gap:10px}
-.st8{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px;border-left:8px solid var(--c)}
-.st8 p{color:var(--muted);font-size:.9em;margin-top:2px}
-.st8 code{white-space:nowrap}
-@media (max-width:900px){.rm{grid-template-columns:1fr}.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trio.quad{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1250px}
+.trio.quad .point{padding:20px 18px}
+.trio.quad .point p{font-size:.9em}
+@media (max-width:1000px){.trio.quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.trio.quad{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -287,11 +275,12 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
 
 <!-- 6 SOSIALISASI -->
 <section class="slide" aria-label="Sosialisasi kepada Guru">
-  <div class="head"><span class="pill">Sosialisasi</span><h2>Sosialisasi PID dan MPI kepada <span class="hl">Guru</span></h2><button class="docbtn" data-doc="sosialisasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Dokumentasi</button></div>
-  <div class="trio cyc">
+  <div class="head"><span class="pill">Sosialisasi</span><h2>Sosialisasi PID, MPI, dan Ruang Murid kepada <span class="hl">Guru</span></h2><button class="docbtn" data-doc="sosialisasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Dokumentasi</button></div>
+  <div class="trio quad cyc">
     <div class="point card3d"><span class="ball">1</span><h3>Pengenalan PID</h3><p>Demonstrasi penggunaan dan fitur Papan Interaktif Digital: menyalakan dan menyambungkan perangkat, menulis dan menandai layar dengan sentuhan, membuka browser dan berkas, menampilkan media pembelajaran di depan kelas, dan lain-lain.</p></div>
     <div class="point card3d"><span class="ball">2</span><h3>Pembuatan MPI</h3><p>Demonstrasi pembuatan MPI dengan bantuan AI: menyiapkan RPP dan KKTP, menulis prompt dari template, meninjau hasil web app, lalu merevisinya hingga siap dipakai di PID dan ponsel siswa.</p></div>
-    <div class="point card3d"><span class="ball">3</span><h3>Diskusi dan tanya jawab</h3><p>Guru menyampaikan pertanyaan, kendala, dan ide penerapan MPI di mata pelajaran masing-masing, sekaligus berbagi pengalaman mencoba PID secara langsung.</p></div>
+    <div class="point card3d"><span class="ball">3</span><h3>Pemanfaatan Ruang Murid</h3><p>Sosialisasi Ruang Murid di Rumah Pendidikan: cara mengakses melalui <code>rumah.pendidikan.go.id</code> dan memanfaatkan sumber belajarnya, seperti buku bacaan digital, video pembelajaran, dan latihan soal, untuk siswa.</p></div>
+    <div class="point card3d"><span class="ball">4</span><h3>Diskusi dan tanya jawab</h3><p>Guru menyampaikan pertanyaan, kendala, dan ide penerapan MPI di mata pelajaran masing-masing, sekaligus berbagi pengalaman mencoba PID secara langsung.</p></div>
   </div>
 </section>
 
@@ -305,30 +294,6 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
       <p>Siswa mengikuti alur level yang tersedia, mulai dari cek kesiapan, memprogram Robot Medibot, mempelajari materi, berlatih memecahkan masalah, hingga mengerjakan LKPD secara berkelompok. Guru mendampingi dan mengamati bagaimana siswa menggunakan MPI selama pembelajaran berlangsung.</p>
     </div>
     <svg viewBox="0 0 240 200" aria-hidden="true"><ellipse cx="120" cy="186" rx="100" ry="10" fill="var(--soft)"/><rect x="20" y="26" width="150" height="100" rx="8" fill="var(--ink)"/><rect x="28" y="34" width="134" height="84" rx="4" fill="var(--teal)"/><path d="M42 56h60M42 70h90M42 84h46" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="42" y="96" width="34" height="12" rx="6" fill="var(--yellow)"/><path d="M95 126v40M70 172l25-6 25 6" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="160" y="70" width="58" height="104" rx="10" fill="var(--blue)"/><rect x="166" y="80" width="46" height="78" rx="4" fill="#fff"/><path d="M174 96h30M174 108h22" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/><rect x="174" y="122" width="30" height="16" rx="4" fill="var(--orange)"/><circle cx="189" cy="166" r="3" fill="#fff"/><rect x="190" y="22" width="36" height="36" rx="9" fill="var(--green)"/><path d="M200 40l6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
-  </div>
-</section>
-
-<!-- 7B RUANG MURID -->
-<section class="slide" aria-label="Sosialisasi Ruang Murid">
-  <div class="head"><span class="pill">Rumah Pendidikan</span><h2>Sosialisasi Pemanfaatan <span class="k">Ruang Murid</span> kepada Guru</h2><button class="docbtn" data-doc="ruangmurid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Dokumentasi</button></div>
-  <div class="rm">
-    <div class="rmhouse card3d">
-      <span class="sub">Ruang Murid di Rumah Pendidikan</span>
-      <p class="muted">Rumah Pendidikan adalah aplikasi Kemendikdasmen yang berisi delapan ruang layanan. Ruang Murid merupakan transformasi dari Ruang Belajar dan menyediakan beragam sumber belajar untuk siswa.</p>
-      <div class="rooms"><span>Ruang GTK</span><span class="on">Ruang Murid</span><span>Ruang Sekolah</span><span>Ruang Bahasa</span><span>Ruang Pemerintah</span><span>Ruang Mitra</span><span>Ruang Publik</span><span>Ruang Orang Tua</span></div>
-      <span class="sub">Ketuk sumber belajar</span>
-      <div class="res3 cyc" id="res3">
-        <button class="rbtn2"><svg viewBox="0 0 40 40" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v20a3 3 0 0 0-3-3H6zM34 8H24a2 2 0 0 0-2 2v22a3 3 0 0 1 3-3h9z"/></svg>Buku bacaan digital</button>
-        <button class="rbtn2"><svg viewBox="0 0 40 40" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="30" height="22" rx="4"/><path d="M17 15l8 5-8 5z"/></svg>Video pembelajaran</button>
-        <button class="rbtn2"><svg viewBox="0 0 40 40" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="5" width="24" height="30" rx="3"/><path d="M13 13l2 2 4-4M13 22l2 2 4-4M23 13h4M23 22h4"/></svg>Latihan soal</button>
-      </div>
-      <div class="rmnote" id="rmnote" aria-live="polite"></div>
-    </div>
-    <div class="steps8 cyc">
-      <div class="st8 card3d"><span class="ball">1</span><div><h3>Pengenalan Rumah Pendidikan dan Ruang Murid</h3><p>Guru dikenalkan pada Rumah Pendidikan dan isi Ruang Murid sebagai sumber belajar resmi dari Kemendikdasmen.</p></div></div>
-      <div class="st8 card3d"><span class="ball">2</span><div><h3>Cara mengakses</h3><p>Buka <code>rumah.pendidikan.go.id</code> atau aplikasi Rumah Pendidikan, masuk lewat menu Akun, lalu pilih Ruang Murid di bagian Ruang Pendidikan.</p></div></div>
-      <div class="st8 card3d"><span class="ball">3</span><div><h3>Pemanfaatan dalam pembelajaran</h3><p>Guru mengarahkan siswa memakai sumber belajar di Ruang Murid untuk mendukung pembelajaran, termasuk penguatan literasi dan numerasi.</p></div></div>
-    </div>
   </div>
 </section>
 
@@ -504,16 +469,10 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
   showM(0);
 
 
-  /* ruang murid */
-  const RMN=['<b>Buku bacaan digital:</b> akses ke Buku Bacaan Digital (BUDI) untuk kegiatan literasi.','<b>Video pembelajaran:</b> video edukatif yang dapat diputar siswa untuk memperdalam materi.','<b>Latihan soal:</b> kumpulan soal latihan berbagai mata pelajaran untuk berlatih mandiri.'];
-  const r3=[...document.querySelectorAll('#res3 .rbtn2')];
-  const showRM=i=>{r3.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#rmnote').innerHTML=RMN[i]};
-  r3.forEach((b,i)=>b.onclick=()=>showRM(i));showRM(0);
   /* ---------- dokumentasi ---------- */
   const DOCS={
     proses:['Dokumentasi proses pembuatan MPI',[['img/proses1.jpg','Pembuatan dan pengujian MPI'],['img/proses2.jpg','Mode Guru MPI ditampilkan di PID']]],
     sosialisasi:['Dokumentasi sosialisasi PID dan MPI',[['img/sos1.jpg','Demonstrasi MPI di PID'],['img/sos2.jpg','Guru mengikuti sosialisasi']]],
-    ruangmurid:['Dokumentasi sosialisasi Ruang Murid',[[null,'Foto sosialisasi Ruang Murid 1'],[null,'Foto sosialisasi Ruang Murid 2']]],
     ujicoba:['Dokumentasi uji coba MPI kepada siswa',[['img/uji1.jpg','Siswa mengakses MPI melalui ponsel'],['img/uji2.jpg','MPI KKA ditampilkan di PID selama uji coba']]]};
   const modal=$('#modal');let lastBtn=null;
   document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>{const d=DOCS[b.dataset.doc];lastBtn=b;$('#mtitle').textContent=d[0];
