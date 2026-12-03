@@ -409,6 +409,42 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
 .rt .lk b{color:var(--teal-d)}
 .rt[aria-expanded="true"] .lk{display:block}
 .mile div{cursor:pointer}
+
+/* TKA */
+.tkastrip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:12px 18px;border-left:8px solid var(--c);max-width:1150px;align-self:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.tkastrip .lab{font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--d)}
+.tkastrip b{color:var(--d)}
+.tkastrip .go2{margin-left:auto;font-weight:800;font-size:.85em;color:var(--d)}
+.tka{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,2.6vw,32px);max-width:1180px;align-self:center;width:100%}
+.kpi3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi3 div{padding:10px 12px;border-top:6px solid var(--c);display:flex;flex-direction:column}
+.kpi3 b{font-size:clamp(22px,2.4vw,34px);line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.kpi3 span{font-size:.74em;color:var(--muted);font-weight:600}
+.waffle{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px;max-width:420px}
+.waffle i,.wleg i{display:block;aspect-ratio:1;border-radius:4px;cursor:pointer;transition:transform .15s}
+.waffle i:hover{transform:scale(1.15)}
+.waffle .lo,.wleg .lo{background:var(--orange);box-shadow:0 2px 0 var(--orange-d)}
+.waffle .hi,.wleg .hi{background:var(--teal);box-shadow:0 2px 0 var(--teal-d)}
+.waffle.f-lo .hi,.waffle.f-hi .lo{opacity:.2}
+.wleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8em;color:var(--muted)}
+.wleg span{display:flex;align-items:center;gap:6px;cursor:pointer}
+.wleg i{width:12px;height:12px}
+.lvl4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.lvl4 button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 4px;font-weight:800;font-size:.82em;box-shadow:0 3px 0 var(--line)}
+.lvl4 button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 3px 0 var(--d)}
+.lvnote{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:.84em;line-height:1.55;min-height:5.5em}
+.benahi{display:flex;flex-direction:column;gap:6px}
+.benahi button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font:inherit;font-size:.84em;font-weight:700;box-shadow:0 3px 0 var(--line)}
+.benahi .ball{width:26px;height:26px;border-radius:7px;font-size:.75em}
+.benahi small{display:none;font-weight:500;color:var(--muted);margin-top:4px;line-height:1.5}
+.benahi button[aria-pressed="true"]{border-color:var(--c)}
+.benahi button[aria-pressed="true"] small{display:block}
+/* lampiran visi misi */
+.vmfull{display:flex;flex-direction:column;gap:10px;max-width:860px}
+.vmfull h4{margin:6px 0 0;font-size:.8em;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-d)}
+.vmfull .vv{font-size:1.05em;font-weight:600;line-height:1.55;margin:0}
+.vmfull ol{margin:0;padding-left:1.3em;color:var(--ink);font-size:.92em;line-height:1.6}
+@media (max-width:860px){.tka{grid-template-columns:1fr}.lvl4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -454,35 +490,19 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
 </section>
 
 <section class="slide" aria-label="Tahap Menetapkan">
-  <div class="head"><span class="pill">Tahap 1 · Menetapkan</span><h2>Penguatan <span class="k">Arah Kebijakan</span> Sekolah</h2><p class="lead">Review visi dan misi sekolah · ketuk setiap langkah</p></div>
+  <div class="head"><span class="pill">Tahap 1 · Menetapkan</span><h2>Penguatan <span class="k">Arah Kebijakan</span> Sekolah</h2><p class="lead">Review dan penetapan visi dan misi sekolah · ketuk setiap langkah</p><button class="docbtn" data-doc="visimisi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Lampiran visi dan misi</button></div>
   <div class="flow3s cyc" id="tetap">
     <button class="fstep card3d"><span class="ball">1</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="6" width="34" height="44" rx="4"/><path d="M18 18h18M18 27h18M18 36h10"/><rect x="40" y="28" width="18" height="18" rx="4"/><path d="M54 42l7 7"/></svg><h3>Review visi dan misi</h3><p>Membaca kembali rumusan visi, misi, dan tujuan sekolah yang berlaku bersama warga sekolah.</p></button>
     <button class="fstep card3d"><span class="ball">2</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M35 6v44M14 14h42M14 14l-8 18h16zM56 14l-8 18h16z"/><path d="M22 50h26"/></svg><h3>Mengkaji kesesuaian</h3><p>Mengkaji kesesuaian visi dan misi dengan kondisi serta kebutuhan pengembangan sekolah.</p></button>
-    <button class="fstep card3d"><span class="ball">3</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="6" width="36" height="44" rx="4"/><path d="M18 18h20M18 27h14"/><path d="M40 44l16-16 6 6-16 16h-6z"/></svg><h3>Perbaikan visi dan misi</h3><p>Merumuskan perbaikan visi dan misi sebagai arah penyelenggaraan pendidikan dan peningkatan mutu sekolah.</p></button>
-  </div>
-</section>
-
-<section class="slide" aria-label="Bukti Visi Misi">
-  <div class="head"><span class="pill">Tahap 1 · Menetapkan</span><h2>Visi dan Misi <span class="hl">Sebelum dan Sesudah</span> Review</h2><button class="docbtn" data-doc="visi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Lihat dokumen asli</button></div>
-  <div class="vm">
-    <div class="vmdoc card3d" id="vmdoc" style="--c:var(--blue);--d:var(--blue-d)">
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><div class="seg2" id="vmseg"><button data-k="b">Sebelum</button><button data-k="a">Sesudah</button></div><button class="hlbtn" id="hlbtn" aria-pressed="false">Tandai kata kunci baru</button></div>
-      <h3>Visi</h3><p class="vmv" id="vmvis"></p>
-      <h3 id="vmmh">Misi</h3><ol id="vmmis"></ol>
-    </div>
-    <div class="vmstat">
-      <div class="nums cyc"><div class="card3d"><b>10 → 7</b><span>butir misi setelah diselaraskan</span></div><div class="card3d"><b>4 → 7</b><span>butir tujuan pendidikan</span></div></div>
-      <div class="qt">Melalui review ini, sekolah melakukan penyelarasan kembali arah pengembangan sekolah agar visi dan misi dapat menjadi pedoman dalam upaya peningkatan mutu pendidikan.</div>
-      <p class="src">Rumusan sesudah: Dokumen Rumusan Hasil Perbaikan Visi, Misi, dan Tujuan SMKS Sentosa Cilawu Garut.</p>
-    </div>
+    <button class="fstep card3d"><span class="ball">3</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="6" width="36" height="44" rx="4"/><path d="M18 18h20M18 27h14"/><path d="M40 44l16-16 6 6-16 16h-6z"/></svg><h3>Menetapkan visi dan misi</h3><p>Menetapkan visi dan misi sebagai arah penyelenggaraan pendidikan dan peningkatan mutu sekolah.</p></button>
   </div>
 </section>
 
 <section class="slide" aria-label="Tahap Memetakan">
-  <div class="head"><span class="pill">Tahap 2 · Memetakan</span><h2>Mengidentifikasi <span class="k">Kondisi Mutu</span> Sekolah</h2><p class="lead">Analisis Rapor Pendidikan · ketuk setiap langkah</p></div>
+  <div class="head"><span class="pill">Tahap 2 · Memetakan</span><h2>Mengidentifikasi <span class="k">Kondisi Mutu</span> Sekolah</h2><p class="lead">Analisis Rapor Pendidikan dan hasil TKA · ketuk setiap langkah</p><button class="docbtn" data-doc="rapor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Lampiran ringkasan Rapor Pendidikan</button></div>
   <div class="map4 cyc" id="map4">
-    <button class="point card3d"><span class="ball">1</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="6" width="46" height="34" rx="4"/><path d="M35 44v8M24 52h22M35 14v16M28 24l7 7 7-7"/></svg><h3>Mengakses dan mengunduh</h3><p>Mengakses dan mengunduh Rapor Pendidikan sekolah.</p></button>
-    <button class="point card3d"><span class="ball">2</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 48h50"/><rect x="14" y="28" width="9" height="20" rx="2"/><rect x="30" y="16" width="9" height="32" rx="2"/><rect x="46" y="22" width="9" height="26" rx="2"/></svg><h3>Menganalisis capaian</h3><p>Menganalisis capaian setiap indikator pada Rapor Pendidikan.</p></button>
+    <button class="point card3d"><span class="ball">1</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="6" width="46" height="34" rx="4"/><path d="M35 44v8M24 52h22M35 14v16M28 24l7 7 7-7"/></svg><h3>Mengakses dan mengunduh</h3><p>Mengakses dan mengunduh Rapor Pendidikan serta hasil TKA sekolah.</p></button>
+    <button class="point card3d"><span class="ball">2</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 48h50"/><rect x="14" y="28" width="9" height="20" rx="2"/><rect x="30" y="16" width="9" height="32" rx="2"/><rect x="46" y="22" width="9" height="26" rx="2"/></svg><h3>Menganalisis capaian</h3><p>Menganalisis capaian indikator Rapor Pendidikan dan nilai TKA Bahasa Inggris.</p></button>
     <button class="point card3d"><span class="ball">3</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="8" width="44" height="40" rx="4"/><path d="M18 20h20M18 30h12M18 40h16"/><path d="M50 26l6 12h-12z"/><path d="M50 31v3"/></svg><h3>Mengidentifikasi indikator</h3><p>Mengidentifikasi indikator yang memerlukan perhatian dan perbaikan.</p></button>
     <button class="point card3d"><span class="ball">4</span><svg viewBox="0 0 70 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 50V8M16 10h30l-6 9 6 9H16"/></svg><h3>Menentukan prioritas</h3><p>Menentukan prioritas peningkatan mutu berdasarkan hasil analisis.</p></button>
   </div>
@@ -509,6 +529,7 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
       <p class="src">Sumber: Laporan Rapor Pendidikan SMKS Sentosa Cilawu, data 2025, diperbarui 16 Juni 2026. Lima indikator lain tidak memiliki kategori capaian.</p>
     </div>
   </div>
+  <button class="tkastrip card3d" id="tkastrip" style="--c:var(--red);--d:var(--red-d)"><span class="lab">Sumber data lain · TKA 2025</span><span><b>Bahasa Inggris</b> · rata-rata <b>18,23</b> · 41 dari 44 peserta memperoleh nilai di bawah 30</span><span class="go2">Lihat pembahasan TKA →</span></button>
 </section>
 
 <section class="slide" aria-label="Alasan Pemilihan Numerasi">
@@ -543,18 +564,38 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
   </div>
 </section>
 
+<section class="slide" aria-label="Pembahasan TKA">
+  <div class="head"><span class="pill">Sumber Data Lain · TKA</span><h2>Pembahasan Hasil TKA: <span class="hl">Bahasa Inggris</span></h2><p class="lead">Daftar Kolektif Hasil TKA SMK Tahun 2025 SMKS Sentosa Cilawu · ketuk untuk rincian</p></div>
+  <div class="tka">
+    <div class="dcard card3d" style="--c:var(--red);--d:var(--red-d)">
+      <div class="kpi3 cyc"><div class="card3d"><b>18,23</b><span>rata-rata nilai sekolah</span></div><div class="card3d"><b>44</b><span>peserta TKA</span></div><div class="card3d"><b>41</b><span>peserta nilai di bawah 30</span></div></div>
+      <span class="sub">Sebaran 44 peserta · ketuk kotak</span>
+      <div class="waffle" id="waffle"><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="lo"></i><i class="hi"></i><i class="hi"></i><i class="hi"></i></div>
+      <div class="wleg"><span><i class="lo"></i>Nilai di bawah 30 · 41 peserta (93%)</span><span><i class="hi"></i>Nilai 30 ke atas · 3 peserta (7%)</span></div>
+      <p class="dnote" id="wnote" aria-live="polite">Sebagian besar peserta belum mencapai nilai 30, sehingga Bahasa Inggris perlu penguatan intensif.</p>
+    </div>
+    <div class="dcard card3d" style="--c:var(--blue);--d:var(--blue-d)">
+      <span class="sub">Level capaian TKA Bahasa Inggris</span>
+      <div class="lvl4" id="lvl4"></div>
+      <div class="lvnote" id="lvnote" aria-live="polite"></div>
+      <span class="sub">Kegiatan benahi (LK-01)</span>
+      <div class="benahi cyc" id="benahi"></div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" aria-label="Penutup">
   <div class="head"><span class="pill">Penutup</span><h2>Komitmen terhadap <span class="hl">Peningkatan Mutu</span> Berkelanjutan</h2></div>
   <div class="closing">
     <div class="big card3d" style="--c:var(--teal);--d:var(--teal-d)">
-      <p>Pelaksanaan SPMI di SMKS Sentosa Cilawu merupakan proses berkelanjutan yang diawali dengan membangun komitmen bersama, menetapkan arah kebijakan mutu melalui review visi dan misi, serta memetakan kondisi mutu sekolah berdasarkan Rapor Pendidikan.</p>
-      <p>Hasil pemetaan menunjukkan bahwa numerasi menjadi prioritas peningkatan mutu yang akan ditindaklanjuti melalui perencanaan program yang tepat dan berkelanjutan.</p>
+      <p>Pelaksanaan SPMI di SMKS Sentosa Cilawu merupakan proses berkelanjutan yang diawali dengan membangun komitmen bersama, menetapkan arah kebijakan mutu melalui review dan penetapan visi dan misi, serta memetakan kondisi mutu sekolah berdasarkan Rapor Pendidikan dan sumber data lain, yaitu hasil TKA.</p>
+      <p>Hasil pemetaan menunjukkan bahwa numerasi (Rapor Pendidikan) dan kemampuan Bahasa Inggris (TKA) menjadi prioritas peningkatan mutu yang akan ditindaklanjuti melalui perencanaan program yang tepat dan berkelanjutan.</p>
     </div>
     <div class="mile cyc" id="mile">
       <div class="card3d">Persiapan dan komitmen<span class="ok">Selesai</span></div>
-      <div class="card3d">Menetapkan: review visi dan misi<span class="ok">Selesai</span></div>
-      <div class="card3d">Memetakan: analisis Rapor Pendidikan<span class="ok">Selesai</span></div>
-      <div class="card3d">Merencanakan program numerasi<span class="nx">Berikutnya</span></div>
+      <div class="card3d">Menetapkan: visi dan misi<span class="ok">Selesai</span></div>
+      <div class="card3d">Memetakan: Rapor Pendidikan dan TKA<span class="ok">Selesai</span></div>
+      <div class="card3d">Merencanakan program numerasi dan Bahasa Inggris<span class="nx">Berikutnya</span></div>
     </div>
   </div>
   <p class="thanks">Terima kasih</p>
@@ -580,7 +621,7 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
   const press=(l,i,a='aria-pressed')=>l.forEach((x,j)=>x.setAttribute(a,i===j));
   /* siklus */
   const CY=[['Menetapkan','done','Menetapkan standar dan arah kebijakan mutu sekolah, antara lain melalui review visi dan misi.'],
-    ['Memetakan','done','Memetakan kondisi mutu sekolah berdasarkan data, terutama Rapor Pendidikan, untuk menemukan indikator yang perlu diperbaiki.'],
+    ['Memetakan','done','Memetakan kondisi mutu sekolah berdasarkan data Rapor Pendidikan dan sumber data lain, yaitu hasil Tes Kemampuan Akademik (TKA), untuk menemukan indikator yang perlu diperbaiki.'],
     ['Merencanakan','next','Menyusun program peningkatan mutu berdasarkan hasil pemetaan dan memasukkannya ke perencanaan sekolah.'],
     ['Melaksanakan','todo','Menjalankan program peningkatan mutu yang telah direncanakan.'],
     ['Mengevaluasi','todo','Memantau dan menilai pelaksanaan serta hasil program peningkatan mutu.'],
@@ -598,9 +639,6 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
     m:['Menjalankan program khatam Al-Qur\u2019an setiap tahun','Membangun kerja sama dengan Dunia Industri','Membangun kerja sama dengan LPK Bahasa Jepang','Membina pencapaian akhlak dan budi pekerti luhur','Mewujudkan personal yang sehat dan terampil beretos kerja','Meningkatkan budaya tertib dan budaya bersih','Meningkatkan program diklat yang mengacu pada standar kompetensi dengan pendekatan Competency Based Training (CBT)','Mengembangkan sistem pendidikan yang terintegrasi antara jalur pendidikan sekolah dan luar sekolah berwawasan mutu dan keunggulan, sesuai dengan tuntutan kebutuhan pasar kerja','Mengembangkan iklim belajar berwawasan global yang berakar pada norma dan nilai budaya bangsa','Meningkatkan pendidikan dan keterampilan guru']},
     a:{v:'Terwujudnya lulusan SMKS Sentosa Cilawu yang beriman dan berakhlak mulia, kompeten, bernalar kritis, mandiri, inovatif, serta siap bekerja, berwirausaha, dan berkontribusi di masyarakat.',c:'teal',
     m:['Menyelenggarakan pendidikan karakter dan pembiasaan religius untuk membentuk peserta didik yang beriman, berakhlak mulia, disiplin, dan bertanggung jawab','Menyelenggarakan pembelajaran teori dan praktik berbasis kompetensi yang relevan dengan standar serta kebutuhan dunia kerja dan perkembangan teknologi','Memperkuat kemitraan dengan dunia usaha, dunia industri, lembaga pelatihan, dan pemangku kepentingan untuk meningkatkan pengalaman belajar, kompetensi, dan kesiapan kerja peserta didik','Mengembangkan keterampilan komunikasi, termasuk kemampuan berbahasa asing sesuai kebutuhan program keahlian dan peluang kerja, dengan tetap berakar pada nilai budaya bangsa','Menumbuhkan budaya kerja yang sehat, aman, tertib, bersih, kolaboratif, dan berorientasi pada mutu','Mengembangkan kreativitas, kemampuan bernalar kritis, kemandirian, dan jiwa kewirausahaan peserta didik melalui pembelajaran dan pengalaman nyata','Meningkatkan kompetensi dan profesionalisme guru serta tenaga kependidikan secara berkelanjutan sesuai perkembangan ilmu pengetahuan, teknologi, dan kebutuhan dunia kerja']}};
-  const vb=[...document.querySelectorAll('#vmseg button')];
-  let showVM=function(k){const x=VM[k];vb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const d=$('#vmdoc');d.style.setProperty('--c','var(--'+x.c+')');d.style.setProperty('--d','var(--'+x.c+'-d)');
-    $('#vmvis').textContent='\u201C'+x.v+'\u201D';$('#vmmh').textContent='Misi ('+x.m.length+' butir)';$('#vmmis').innerHTML=x.m.map(t=>'<li>'+t+'</li>').join('');d.scrollTop=0;d.classList.remove('fade');void d.offsetWidth;d.classList.add('fade')};
   /* kategori indikator */
   const CAT=[['Baik',11,'teal',['A.1 Literasi','A.3 Karakter','D.1 Kualitas pembelajaran','D.2 Refleksi dan perbaikan pembelajaran','D.3 Kepemimpinan instruksional','D.4 Iklim keamanan','D.8 Iklim kebinekaan','D.10 Iklim inklusivitas','D.17 Link and match','D.18 Kesiapsiagaan bencana','E.5 Program dan kebijakan']],
     ['Sedang',5,'orange',['A.2 Numerasi','D.6 Iklim kesetaraan gender','E.1 Partisipasi warga sekolah','E.3 Pemanfaatan TIK anggaran','E.7 Indeks fasilitas']],
@@ -615,18 +653,10 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
   let playT=null;
   $('#playcy').onclick=()=>{clearInterval(playT);let i=0;const step=()=>{showC(i);cb[i].classList.remove('pulse');void cb[i].offsetWidth;cb[i].classList.add('pulse');i++;if(i>=CY.length){clearInterval(playT);setTimeout(()=>showC(1),1400)}};step();playT=setInterval(step,1400)};
   document.querySelectorAll('.prep .point').forEach(c=>{const li=[...c.querySelectorAll('li')];let n=0;li[0].classList.add('on');c.onclick=()=>{n=(n+1)%(li.length+1);li.forEach((l,j)=>l.classList.toggle('on',n===li.length||j===n))}});
-  const KW=['berakhlak mulia','beriman','kompeten','siap bekerja','berwirausaha','berkontribusi','berbasis kompetensi','kemitraan','perkembangan teknologi','keterampilan komunikasi','berbahasa asing','berorientasi pada mutu','kewirausahaan','profesionalisme','berkelanjutan','kolaboratif'];
-  let hlOn=false,curVM='a';
-  const mk=t=>{if(!hlOn||curVM!=='a')return t;KW.forEach(k=>{t=t.replace(new RegExp('(?<![A-Za-z])('+k+')(?![A-Za-z])','gi'),'<mark>$1</mark>')});return t};
-  const _showVM=showVM;
-  showVM=function(k){curVM=k;_showVM(k);$('#vmvis').innerHTML=mk($('#vmvis').textContent);[...$('#vmmis').children].forEach(li=>li.innerHTML=mk(li.textContent));$('#hlbtn').disabled=(k!=='a');$('#hlbtn').style.opacity=k==='a'?1:.4};
-  vb.forEach(b=>b.onclick=()=>showVM(b.dataset.k));
-  $('#hlbtn').onclick=()=>{hlOn=!hlOn;$('#hlbtn').setAttribute('aria-pressed',hlOn);showVM(curVM)};
-  showVM('a');
-  const MD=[['16 Juni 2026','Laporan Rapor Pendidikan data 2025 diunduh dan menjadi bahan pemetaan mutu sekolah.'],
-    ['18','indikator utama yang memiliki kategori capaian dianalisis: 11 Baik, 5 Sedang, dan 2 Kurang.'],
-    ['A.2 Numerasi','satu-satunya indikator hasil belajar yang masih berkategori Sedang (71,11%).'],
-    ['Numerasi','ditetapkan sebagai prioritas, dengan akar masalah utama pada domain Aljabar, sejalan dengan Lembar Rekomendasi Prioritas PBD.']];
+  const MD=[['2 sumber','Laporan Rapor Pendidikan data 2025 (diperbarui 16 Juni 2026) dan Daftar Kolektif Hasil TKA SMK Tahun 2025 menjadi bahan pemetaan mutu sekolah.'],
+    ['18 + 1','18 indikator utama Rapor Pendidikan (11 Baik, 5 Sedang, 2 Kurang) dan nilai TKA Bahasa Inggris dari 44 peserta dianalisis.'],
+    ['2 indikator','A.2 Numerasi masih berkategori Sedang (71,11%), dan Bahasa Inggris pada TKA memiliki rata-rata 18,23.'],
+    ['Prioritas','Numerasi (akar masalah domain Aljabar, sejalan dengan Rekomendasi Prioritas PBD) dan kemampuan Bahasa Inggris dari hasil TKA.']];
   const mb=[...document.querySelectorAll('#map4 .point')];
   const showM=i=>{press(mb,i);const d=$('#mdet');d.style.setProperty('--c','var(--'+COL[i]+')');d.innerHTML='<span class="big2">'+MD[i][0]+'</span><p>'+MD[i][1]+'</p>';d.classList.remove('fade');void d.offsetWidth;d.classList.add('fade')};
   mb.forEach((b,i)=>b.onclick=()=>showM(i));showM(0);
@@ -640,18 +670,52 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
   document.querySelectorAll('.flipc').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
   const chb=[...document.querySelectorAll('#chain .fstep')];
   $('#playch').onclick=()=>{clearInterval(playT);let i=0;const st=()=>{press(chb,i);chb[i].classList.remove('lit');void chb[i].offsetWidth;chb[i].classList.add('lit');i++;if(i>=chb.length)clearInterval(playT)};st();playT=setInterval(st,1200)};
-  const GO=[2,3,5,1];document.querySelectorAll('#mile > div').forEach((m,i)=>{m.title='Buka slide terkait';m.onclick=()=>go(GO[i])});
+  const GO=[2,3,4,8];document.querySelectorAll('#mile > div').forEach((m,i)=>{m.title='Buka slide terkait';m.onclick=()=>go(GO[i])});
+
+  /* ===== TKA ===== */
+  const wf=$('#waffle'),wn=$('#wnote');
+  const wset=k=>{wf.classList.toggle('f-lo',k==='lo');wf.classList.toggle('f-hi',k==='hi');wn.textContent=k==='lo'?'41 dari 44 peserta (93%) memperoleh nilai di bawah 30.':k==='hi'?'Hanya 3 dari 44 peserta (7%) yang memperoleh nilai 30 ke atas.':'Sebagian besar peserta belum mencapai nilai 30, sehingga Bahasa Inggris perlu penguatan intensif.'};
+  let wk='';wf.querySelectorAll('i').forEach(i=>i.onclick=()=>{const k=i.className;wk=wk===k?'':k;wset(wk)});
+  document.querySelectorAll('.wleg span').forEach(sp=>sp.onclick=()=>{const k=sp.querySelector('i').className;wk=wk===k?'':k;wset(wk)});
+  const LV=[['Kurang','red','Memahami dan menyajikan kembali informasi yang disajikan secara eksplisit dengan penguasaan sekitar 2.000 high frequency words; mampu memberi opini sederhana tentang teks pendek seperti teks prosedur bertema keseharian.'],
+    ['Memadai','yellow','Memahami informasi eksplisit maupun implisit dengan penguasaan lebih dari 2.000 high frequency words; mampu memberi opini tentang teks procedure, narrative, dan recount bertema keseharian dan akademik.'],
+    ['Baik','teal','Memahami informasi eksplisit dan implisit dengan penguasaan 3.000 high frequency words; mampu membedakan opini dari fakta pada teks bertema keseharian, vokasi, dan akademik.'],
+    ['Istimewa','blue','Penguasaan di atas 3.000 high frequency words; mampu menilai isi teks, membedakan opini dari fakta, termasuk pada teks analytical exposition bertema keseharian, vokasi, dan akademik.']];
+  const lv=$('#lvl4'),lb=[];
+  LV.forEach((l,i)=>{const b=document.createElement('button');b.textContent=l[0];b.style.setProperty('--c','var(--'+l[1]+')');b.style.setProperty('--d','var(--'+l[1]+'-d)');b.onclick=()=>showLv(i);lv.append(b);lb.push(b)});
+  function showLv(i){press(lb,i);$('#lvnote').innerHTML='<b>Level '+LV[i][0]+':</b> '+LV[i][2]}
+  showLv(0);
+  const BN=[['Penguatan pembelajaran Bahasa Inggris kontekstual','Pembelajaran bertahap: kosakata dasar, memahami teks pendek, menemukan informasi tersurat dan tersirat, serta memahami instruksi sederhana yang dekat dengan bidang keahlian siswa.'],
+    ['Komunitas belajar guru Bahasa Inggris','Membahas hasil TKA, mengidentifikasi kesulitan siswa, dan menyusun strategi pembelajaran berdiferensiasi sesuai kemampuan awal.'],
+    ['Pembiasaan literasi Bahasa Inggris','Membaca teks pendek bertema keseharian dan keahlian; berlatih menemukan gagasan utama, informasi rinci, makna kosakata, dan tujuan teks.']];
+  const bn=$('#benahi'),bb=[];
+  BN.forEach((x,i)=>{const b=document.createElement('button');b.innerHTML='<span class="ball">'+(i+1)+'</span><span>'+x[0]+'<small>'+x[1]+'</small></span>';b.onclick=()=>press(bb,i);bn.append(b);bb.push(b)});
+  press(bb,0);
+  $('#tkastrip').onclick=()=>go(9);
   /* dokumentasi */
   const DOCS={persiapan:['Dokumentasi tahap persiapan',[['img/rapat-spmi.jpg','Rapat sosialisasi dan pembentukan komitmen SPMI'],['img/sk-1.jpg','SK Pembentukan TPMPS, halaman 1'],['img/sk-2.jpg','SK Pembentukan TPMPS, lampiran susunan tim']]],
     visi:['Dokumen visi dan misi sebelum review',[['img/visi-before.jpg','Visi, misi, dan tujuan sebelum review']]],
-    lk1:['Lampiran LK SPMI SMKS Sentosa Cilawu',null]};
-  const LK01=[["A.2 Kemampuan numerasi · 71,11% · Sedang · Turun 5,00% dari tahun 2024", "A.2.2 Kompetensi pada domain Aljabar. Kemampuan memahami aljabar menjadi bagian penting dari kemampuan numerasi siswa.", "Peningkatan kompetensi guru untuk memperkuat numerasi, khususnya domain aljabar.", "Melaksanakan diskusi/komunitas belajar guru untuk mempelajari materi aljabar, menyusun contoh soal numerasi kontekstual, dan berbagi strategi pembelajaran yang sesuai dengan karakteristik siswa SMK.", "Ya", "Standar Proses dan Standar Pendidik dan Tenaga Kependidikan", "04:06:13 · Peningkatan kompetensi guru untuk memperkuat numerasi"], ["", "D.3.2 Pengelolaan kurikulum satuan pendidikan. Pengelolaan kurikulum perlu mendukung kualitas pembelajaran numerasi.", "Integrasi numerasi dalam pembelajaran intrakurikuler lintas mata pelajaran.", "Guru matematika bersama guru produktif dan mata pelajaran lain mengintegrasikan konteks numerasi SMK, seperti perhitungan bahan, biaya, persentase, pengukuran, tabel, grafik, dan data ke dalam tujuan serta aktivitas pembelajaran.", "Tidak", "Standar Isi, Standar Proses, dan Standar Pengelolaan", "Kegiatan non-ARKAS: integrasi numerasi dalam pembelajaran rutin"], ["", "D.2.1 Belajar tentang pembelajaran. Penguatan pengetahuan dan keterampilan mengajar guru diperlukan untuk mendukung pembelajaran numerasi.", "Pelaksanaan komunitas belajar guru untuk perencanaan dan refleksi pembelajaran numerasi.", "Komunitas belajar dilaksanakan secara berkala, minimal satu kali setiap bulan, untuk membahas kebutuhan numerasi siswa, menelaah hasil asesmen, menyusun LKPD/soal kontekstual, serta merencanakan tindak lanjut pembelajaran.", "Tidak", "Standar Pendidik dan Tenaga Kependidikan serta Standar Proses", "Kegiatan non-ARKAS: komunitas belajar internal sekolah"], ["", "D.2.3 Penerapan praktik inovatif. Refleksi dan inovasi pembelajaran diperlukan agar strategi pembelajaran numerasi semakin efektif.", "Pengembangan dan pelaksanaan kegiatan numerasi kontekstual serta asesmen berkala.", "Menyusun dan menggunakan LKPD/lembar latihan numerasi berbasis konteks keahlian SMK; melaksanakan asesmen diagnostik awal dan asesmen akhir; merekap hasil; serta memberikan pendampingan kepada siswa yang belum mencapai target.", "Ya", "Standar Proses, Standar Penilaian, dan Standar Sarana dan Prasarana", "05:08:08 · Pengembangan kegiatan literasi dan numerasi"]];
-  const LK02=[["A.2 Kemampuan numerasi – domain Aljabar", "Rencana: diskusi/komunitas belajar guru untuk penguatan materi aljabar dan penyusunan soal numerasi kontekstual.", "Guru sasaran mengikuti kegiatan; tersedia bahan diskusi dan contoh soal/LKPD aljabar kontekstual.", "Diisi setelah kegiatan dilaksanakan.", "Bandingkan hasil asesmen awal dan akhir; revisi materi/strategi berdasarkan kesulitan siswa."], ["A.2 Kemampuan numerasi – integrasi lintas mata pelajaran", "Rencana: guru mengintegrasikan numerasi pada pembelajaran matematika, produktif, dan mata pelajaran terkait.", "Tersedia perangkat/aktivitas pembelajaran yang memuat konteks numerasi; minimal satu aktivitas numerasi terencana per mata pelajaran sasaran setiap periode yang disepakati.", "Diisi setelah kegiatan dilaksanakan.", "Tinjau contoh pekerjaan siswa dan hasil observasi; perluas praktik yang efektif."], ["A.2 Kemampuan numerasi – komunitas belajar dan refleksi", "Rencana: komunitas belajar internal minimal satu kali setiap bulan untuk menelaah asesmen, LKPD, dan strategi pembelajaran.", "Terlaksana pertemuan berkala dan tersedia notula, daftar hadir, perangkat/soal, serta rencana tindak lanjut.", "Diisi setelah kegiatan dilaksanakan.", "Gunakan hasil refleksi untuk memperbaiki perencanaan pembelajaran bulan berikutnya."], ["A.2 Kemampuan numerasi – asesmen dan pendampingan", "Rencana: asesmen diagnostik awal, latihan numerasi kontekstual, asesmen akhir, dan pendampingan siswa yang membutuhkan.", "Seluruh kelas/siswa sasaran mengikuti asesmen; hasil awal-akhir terdokumentasi; siswa yang belum mencapai target memperoleh tindak lanjut.", "Diisi setelah kegiatan dilaksanakan.", "Analisis perubahan capaian; tetapkan tindak lanjut dan target perbaikan pada RKT berikutnya."]];
+    lk1:['Lampiran LK SPMI SMKS Sentosa Cilawu',null],
+    rapor:['Lampiran ringkasan Rapor Pendidikan',[['img/ringkasan-rapor.jpg','Ringkasan Rapor Pendidikan SMKS Sentosa Cilawu (raporpendidikan.kemendikdasmen.go.id)']]],
+    visimisi:['Lampiran visi, misi, dan tujuan SMKS Sentosa Cilawu','vm']};
+  const LK01=[["A.2 Kemampuan numerasi · 71,11% · Sedang · Turun 5,00% dari tahun 2024", "A.2.2 Kompetensi pada domain Aljabar. Kemampuan memahami aljabar menjadi bagian penting dari kemampuan numerasi siswa.", "Peningkatan kompetensi guru untuk memperkuat numerasi, khususnya domain aljabar.", "Melaksanakan diskusi/komunitas belajar guru untuk mempelajari materi aljabar, menyusun contoh soal numerasi kontekstual, dan berbagi strategi pembelajaran yang sesuai dengan karakteristik siswa SMK.", "Ya", "Standar Proses dan Standar Pendidik dan Tenaga Kependidikan", "04:06:13 · Peningkatan kompetensi guru untuk memperkuat numerasi"], ["", "D.3.2 Pengelolaan kurikulum satuan pendidikan. Pengelolaan kurikulum perlu mendukung kualitas pembelajaran numerasi.", "Integrasi numerasi dalam pembelajaran intrakurikuler lintas mata pelajaran.", "Guru matematika bersama guru produktif dan mata pelajaran lain mengintegrasikan konteks numerasi SMK, seperti perhitungan bahan, biaya, persentase, pengukuran, tabel, grafik, dan data ke dalam tujuan serta aktivitas pembelajaran.", "Tidak", "Standar Isi, Standar Proses, dan Standar Pengelolaan", "Kegiatan non-ARKAS: integrasi numerasi dalam pembelajaran rutin"], ["", "D.2.1 Belajar tentang pembelajaran. Penguatan pengetahuan dan keterampilan mengajar guru diperlukan untuk mendukung pembelajaran numerasi.", "Pelaksanaan komunitas belajar guru untuk perencanaan dan refleksi pembelajaran numerasi.", "Komunitas belajar dilaksanakan secara berkala, minimal satu kali setiap bulan, untuk membahas kebutuhan numerasi siswa, menelaah hasil asesmen, menyusun LKPD/soal kontekstual, serta merencanakan tindak lanjut pembelajaran.", "Tidak", "Standar Pendidik dan Tenaga Kependidikan serta Standar Proses", "Kegiatan non-ARKAS: komunitas belajar internal sekolah"], ["", "D.2.3 Penerapan praktik inovatif. Refleksi dan inovasi pembelajaran diperlukan agar strategi pembelajaran numerasi semakin efektif.", "Pengembangan dan pelaksanaan kegiatan numerasi kontekstual serta asesmen berkala.", "Menyusun dan menggunakan LKPD/lembar latihan numerasi berbasis konteks keahlian SMK; melaksanakan asesmen diagnostik awal dan asesmen akhir; merekap hasil; serta memberikan pendampingan kepada siswa yang belum mencapai target.", "Ya", "Standar Proses, Standar Penilaian, dan Standar Sarana dan Prasarana", "05:08:08 · Pengembangan kegiatan literasi dan numerasi"], ["TKA 2025 · Capaian Bahasa Inggris · rata-rata 18,23 · 41 dari 44 peserta di bawah 30", "Hasil TKA 2025 menunjukkan kemampuan Bahasa Inggris menjadi area prioritas. Sebanyak 41 dari 44 peserta memperoleh nilai di bawah 30; rata-rata sekolah 18,23.", "Penguatan kemampuan Bahasa Inggris melalui pembelajaran kontekstual dan pembiasaan literasi bahasa.", "Guru Bahasa Inggris menyusun pembelajaran bertahap yang berfokus pada kosakata dasar, memahami teks pendek, menemukan informasi tersurat/tersirat, dan memahami instruksi sederhana yang dekat dengan konteks kehidupan serta bidang keahlian siswa.", "Tidak", "Standar Isi, Standar Proses, Standar Penilaian, dan Standar Pendidik dan Tenaga Kependidikan", "Kegiatan non-ARKAS: penguatan pembelajaran Bahasa Inggris kontekstual"], ["", "D.2.1 Belajar tentang pembelajaran. Guru perlu memperkuat strategi mengajar Bahasa Inggris sesuai kemampuan awal siswa.", "Peningkatan kompetensi guru dalam pembelajaran Bahasa Inggris berdiferensiasi.", "Melaksanakan komunitas belajar guru Bahasa Inggris untuk membahas hasil TKA, mengidentifikasi kesulitan siswa, dan menyusun strategi pembelajaran bertahap sesuai kemampuan awal.", "Tidak", "Standar Pendidik dan Tenaga Kependidikan serta Standar Proses", "Kegiatan non-ARKAS: komunitas belajar guru Bahasa Inggris"], ["", "A.1 Penguatan kemampuan memahami teks. Hasil TKA menunjukkan perlunya penguatan pemahaman bacaan berbahasa Inggris.", "Pembiasaan membaca teks Bahasa Inggris sederhana dan kontekstual.", "Melaksanakan kegiatan membaca teks pendek bertema kehidupan sehari-hari dan kompetensi keahlian; siswa berlatih menemukan gagasan utama, informasi rinci, makna kosakata berdasarkan konteks, dan tujuan teks.", "Tidak", "Standar Isi dan Standar Proses", "Kegiatan non-ARKAS: pembiasaan literasi Bahasa Inggris"]];
+  const LK02=[["A.2 Kemampuan numerasi – domain Aljabar", "Rencana: diskusi/komunitas belajar guru untuk penguatan materi aljabar dan penyusunan soal numerasi kontekstual.", "Guru sasaran mengikuti kegiatan; tersedia bahan diskusi dan contoh soal/LKPD aljabar kontekstual.", "Diisi setelah kegiatan dilaksanakan.", "Bandingkan hasil asesmen awal dan akhir; revisi materi/strategi berdasarkan kesulitan siswa."], ["A.2 Kemampuan numerasi – integrasi lintas mata pelajaran", "Rencana: guru mengintegrasikan numerasi pada pembelajaran matematika, produktif, dan mata pelajaran terkait.", "Tersedia perangkat/aktivitas pembelajaran yang memuat konteks numerasi; minimal satu aktivitas numerasi terencana per mata pelajaran sasaran setiap periode yang disepakati.", "Diisi setelah kegiatan dilaksanakan.", "Tinjau contoh pekerjaan siswa dan hasil observasi; perluas praktik yang efektif."], ["A.2 Kemampuan numerasi – komunitas belajar dan refleksi", "Rencana: komunitas belajar internal minimal satu kali setiap bulan untuk menelaah asesmen, LKPD, dan strategi pembelajaran.", "Terlaksana pertemuan berkala dan tersedia notula, daftar hadir, perangkat/soal, serta rencana tindak lanjut.", "Diisi setelah kegiatan dilaksanakan.", "Gunakan hasil refleksi untuk memperbaiki perencanaan pembelajaran bulan berikutnya."], ["A.2 Kemampuan numerasi – asesmen dan pendampingan", "Rencana: asesmen diagnostik awal, latihan numerasi kontekstual, asesmen akhir, dan pendampingan siswa yang membutuhkan.", "Seluruh kelas/siswa sasaran mengikuti asesmen; hasil awal-akhir terdokumentasi; siswa yang belum mencapai target memperoleh tindak lanjut.", "Diisi setelah kegiatan dilaksanakan.", "Analisis perubahan capaian; tetapkan tindak lanjut dan target perbaikan pada RKT berikutnya."], ["TKA 2025 – literasi Bahasa Inggris", "Rencana: pembiasaan membaca teks pendek kontekstual dan latihan memahami informasi.", "Kegiatan membaca/latihan terlaksana secara rutin; hasil latihan siswa terdokumentasi.", "Diisi setelah kegiatan dilaksanakan.", "Identifikasi jenis teks dan keterampilan yang masih sulit; perbaiki bahan bacaan dan pendampingan."], ["TKA 2025 – asesmen formatif Bahasa Inggris", "Rencana: penguatan pembelajaran Bahasa Inggris kontekstual dan bertahap.", "Tersedia instrumen latihan, rekap hasil, dan tindak lanjut bagi siswa yang membutuhkan.", "Diisi setelah kegiatan dilaksanakan.", "Bandingkan hasil latihan berkala; pertahankan strategi yang efektif dan revisi yang belum efektif."], ["TKA 2025 – kemampuan Bahasa Inggris", "Rencana: komunitas belajar guru untuk menganalisis hasil TKA dan menyusun pembelajaran berdiferensiasi.", "Guru sasaran mengikuti kegiatan; tersedia analisis kebutuhan, perangkat, dan rencana pembelajaran bertahap.", "Diisi setelah kegiatan dilaksanakan.", "Tinjau asesmen awal-akhir dan perkembangan pemahaman teks/kosakata; sesuaikan materi penguatan."]];
   const modal=$('#modal');let last=null;
   document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>{const d=DOCS[b.dataset.doc];last=b;$('#mtitle').textContent=d[0];
     if(!d[1]){renderLK();modal.hidden=false;$('#mclose').focus();return}
+    if(d[1]==='vm'){renderVM();modal.hidden=false;$('#mclose').focus();return}
     $('#mgal').innerHTML=d[1].map(x=>x[0]?'<figure><img src="'+x[0]+'" alt="'+x[1]+'" style="aspect-ratio:auto;max-height:68vh;object-fit:contain;background:var(--soft)"><figcaption>'+x[1]+'</figcaption></figure>':'<div class="ph">'+x[1]+'<br>(menyusul)</div>').join('');modal.hidden=false;$('#mclose').focus()});
 
+
+  const TUJ=['Menghasilkan lulusan yang beriman, berakhlak mulia, disiplin, sehat, bertanggung jawab, dan mampu menerapkan budaya kerja yang positif','Menghasilkan lulusan yang menguasai kompetensi sesuai program keahlian serta mampu menunjukkan hasil belajarnya melalui asesmen praktik, portofolio, dan/atau sertifikasi kompetensi sesuai skema yang tersedia','Meningkatkan kesiapan lulusan untuk memasuki dunia kerja, berwirausaha, atau melanjutkan pendidikan dan pelatihan sesuai minat serta potensi masing-masing','Meningkatkan keterlibatan dunia usaha dan dunia industri dalam penyelarasan pembelajaran, pelaksanaan praktik kerja, penguatan kompetensi, dan pengembangan karier peserta didik','Mengembangkan kemampuan peserta didik dalam bernalar kritis, berkomunikasi, berkolaborasi, memecahkan masalah, memanfaatkan teknologi, dan beradaptasi terhadap perubahan','Meningkatkan kompetensi guru dan tenaga kependidikan agar mampu menyelenggarakan pembelajaran yang relevan, bermutu, aman, dan berpusat pada peserta didik','Mewujudkan lingkungan sekolah yang tertib, bersih, sehat, aman, inklusif, dan mendukung proses pembelajaran'];
+  function renderVM(){
+    const g=$('#mgal');g.style.display='block';
+    const t=k=>{g.innerHTML='<div style="display:flex;flex-direction:column;gap:12px"><div class="lkt"><button data-k="a">Hasil review</button><button data-k="b">Sebelum review</button></div>'+
+      (k==='a'?'<div class="vmfull"><h4>Visi</h4><p class="vv">\u201C'+VM.a.v+'\u201D</p><h4>Misi</h4><ol>'+VM.a.m.map(x=>'<li>'+x+'</li>').join('')+'</ol><h4>Tujuan pendidikan</h4><ol>'+TUJ.map(x=>'<li>'+x+'</li>').join('')+'</ol><p class="src">Sumber: Dokumen Rumusan Hasil Perbaikan Visi, Misi, dan Tujuan SMKS Sentosa Cilawu Garut.</p></div>'
+      :'<figure style="margin:0"><img src="img/visi-before.jpg" alt="Visi, misi, dan tujuan sebelum review" style="width:100%;max-height:70vh;object-fit:contain;background:var(--soft);border-radius:12px"><figcaption class="src">Dokumen visi, misi, dan tujuan sebelum review</figcaption></figure>')+'</div>';
+      g.querySelectorAll('.lkt button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k===k);b.onclick=()=>t(b.dataset.k)})};
+    t('a');
+  }
   function renderLK(){
     const g=$('#mgal');g.style.display='block';
     const t=k=>{const r1=k==='1';
@@ -660,7 +724,7 @@ table.lk{border-collapse:collapse;min-width:980px;font-size:.8em;line-height:1.4
       g.innerHTML='<div style="display:flex;flex-direction:column;gap:12px"><div class="lkt"><button data-k="1">LK-01 · Rencana Kerja Tahunan (RKT)</button><button data-k="2">LK-02 · Evaluasi dan Pengendalian</button></div>'+
         '<p class="lkmeta">'+(r1?'SMKS Sentosa Cilawu · NPSN 20276131 · disusun berdasarkan Perencanaan Berbasis Data (PBD)':'SMKS Sentosa Cilawu · Kabupaten Garut, Jawa Barat · realisasi diisi setelah kegiatan dilaksanakan')+'</p>'+
         '<div class="lkwrap"><table class="lk"><thead><tr><th>No</th>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+
-        rows.map((r,i)=>'<tr><td>'+(r1?(i?'':'1'):(i+1))+'</td>'+r.map((c,j)=>'<td'+(r1&&j===4&&c==='Ya'?' class="ya"':'')+'>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>';
+        rows.map((r,i)=>'<tr><td>'+(r1?(i===0?'1':i===4?'2':''):(i+1))+'</td>'+r.map((c,j)=>'<td'+(r1&&j===4&&c==='Ya'?' class="ya"':'')+'>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>';
       g.querySelectorAll('.lkt button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k===k);b.onclick=()=>t(b.dataset.k)})};
     t('1');
   }
