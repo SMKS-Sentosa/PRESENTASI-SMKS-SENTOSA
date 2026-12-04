@@ -28,7 +28,7 @@ header img{width:clamp(80px,8vw,110px);height:auto}
 h1{margin:0;font-size:clamp(26px,3.2vw,46px);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.12;text-wrap:balance}
 h1 span{color:var(--teal)}
 header p{margin:0;color:var(--muted);max-width:56ch;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
 .card{--c:var(--teal);--d:var(--teal-d);background:var(--bg);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;box-shadow:0 7px 0 var(--line),0 22px 34px -22px rgba(30,42,56,.45);transition:transform .2s,box-shadow .2s;color:inherit;font:inherit}
 .card:nth-child(2){--c:var(--blue);--d:var(--blue-d)}.card:nth-child(3){--c:var(--orange);--d:var(--orange-d)}
 button.card{cursor:pointer}
@@ -52,7 +52,8 @@ footer{text-align:center;color:var(--muted);font-weight:600;font-size:.85em}
 .home{position:fixed;z-index:21;top:calc(18px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 16px 8px 12px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 4px 0 #0E151E;opacity:.85}
 .home:hover{opacity:1}
 .home svg{width:16px;height:16px}
-@media (max-width:860px){.grid{grid-template-columns:1fr;max-width:520px;margin:0 auto;width:100%}}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid{grid-template-columns:1fr;max-width:520px;margin:0 auto;width:100%}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
@@ -95,6 +96,15 @@ footer{text-align:center;color:var(--muted);font-weight:600;font-size:.85em}
         <span class="go">Buka presentasi →</span>
       </div>
     </button>
+    <button class="card" data-open="presentasi-4">
+      <div class="thumb" style="background-image:url(img/thumb-p4.jpg?v=20261204b)" role="img" aria-label="Cover presentasi 4"></div>
+      <div class="body">
+        <span class="num"><b>4</b>Bahan Ajar</span>
+        <h2>Sistem Pertidaksamaan 2 Variabel</h2>
+        <p>Matematika kelas XI SMK: konsep, daerah penyelesaian, contoh usaha sablon, uji titik interaktif, dan aktivitas HOTS.</p>
+        <span class="go">Buka presentasi →</span>
+      </div>
+    </button>
   </div>
   <footer>SMKS Sentosa · Tindak Lanjut Bimtek BOS Kinerja</footer>
 </main>
@@ -106,8 +116,8 @@ footer{text-align:center;color:var(--muted);font-weight:600;font-size:.85em}
 
 <script>
 (function(){
-  const VER='20261204a';
-  const PRES={'presentasi-1':'p1.html?v='+VER,'presentasi-2':'p2.html?v='+VER,'presentasi-3':'p3.html?v='+VER};
+  const VER='20261204b';
+  const PRES={'presentasi-1':'p1.html?v='+VER,'presentasi-2':'p2.html?v='+VER,'presentasi-3':'p3.html?v='+VER,'presentasi-4':'p4.html?v='+VER};
   const viewer=document.getElementById('viewer'),frame=document.getElementById('vframe'),home=document.getElementById('home'),hub=document.getElementById('hub');
   function show(){
     const key=location.hash.slice(1),src=PRES[key];
