@@ -275,6 +275,32 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
 .dnote{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:.88em;min-height:3em}
 .src{font-size:.75em;color:var(--muted)}
 @media (max-width:860px){.data2{grid-template-columns:1fr}}
+
+/* matriks RTL */
+.rtlm{display:flex;flex-direction:column;gap:14px;max-width:1180px;align-self:center;width:100%}
+.prog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pg{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:14px 12px;text-align:left;display:flex;flex-direction:column;gap:8px;box-shadow:0 5px 0 var(--line);font:inherit;color:inherit;cursor:pointer;transition:transform .15s;position:relative}
+.pg:hover{transform:translateY(-3px)}
+.pg .when{font-size:.72em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--d)}
+.pg b{font-size:.92em;line-height:1.3}
+.pg[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 5px 0 var(--d),0 16px 24px -14px rgba(30,42,56,.45)}
+.pg[aria-pressed="true"] .when{color:#fff}
+.pg[aria-pressed="true"] .ball{background:#fff;color:var(--d);text-shadow:none}
+.pdet{padding:18px 22px;border-left:8px solid var(--c);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pdet h3{grid-column:1/-1;font-size:1.3em}
+.pdet .it{background:var(--soft);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:.9em}
+.pdet .it span{font-size:.72em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--d)}
+.tbtn{display:flex;justify-content:center}
+.hlbtn2{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 16px;font-weight:800;font-size:.85em;box-shadow:0 3px 0 var(--line)}
+.hlbtn2[aria-expanded="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mtx{overflow-x:auto;border-radius:12px;border:1.5px solid var(--line)}
+table.mt{border-collapse:collapse;width:100%;min-width:760px;font-size:.84em;line-height:1.45}
+.mt th{background:var(--ink);color:#fff;text-align:left;padding:9px 12px;font-weight:800}
+.mt td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+.mt td:first-child{font-weight:700}
+.mt tr:nth-child(even) td{background:var(--soft)}
+@media (max-width:1000px){.prog{grid-template-columns:repeat(2,minmax(0,1fr))}.pdet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.prog,.pdet{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -365,19 +391,12 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
 </section>
 
 <section class="slide" aria-label="Rencana Tindak Lanjut">
-  <div class="head"><span class="pill">RTL</span><h2>Rencana Penguatan <span class="k">Tahap Berikutnya</span></h2></div>
-  <div class="rtl">
-    <div class="big card3d" style="--c:var(--teal);--d:var(--teal-d)">
-      <span class="lab">Rencana tindak lanjut</span>
-      <h3 style="font-size:1.5em">Penguatan materi berbasis literasi dan numerasi</h3>
-      <p>Materi pembelajaran diperkuat dengan soal-soal HOTS (Higher Order Thinking Skills) yang melatih siswa berpikir tingkat tinggi melalui konteks literasi dan numerasi.</p>
-      <div class="soal" id="soal" aria-live="polite"></div>
-    </div>
-    <div class="hots cyc" id="hots">
-      <button class="hrow card3d"><span class="ball" style="width:34px;height:34px;font-size:.85em">1</span><div>Menganalisis<br><span>Menguraikan informasi dan hubungan</span></div></button>
-      <button class="hrow card3d"><span class="ball" style="width:34px;height:34px;font-size:.85em">2</span><div>Mengevaluasi<br><span>Menilai dan memberi alasan</span></div></button>
-      <button class="hrow card3d"><span class="ball" style="width:34px;height:34px;font-size:.85em">3</span><div>Mencipta<br><span>Menyusun solusi atau gagasan baru</span></div></button>
-    </div>
+  <div class="head"><span class="pill">RTL</span><h2>Matriks <span class="k">Rencana Tindak Lanjut</span></h2><p class="lead">Penguatan literasi dan numerasi · ketuk setiap program</p></div>
+  <div class="rtlm">
+    <div class="prog cyc" id="prog"></div>
+    <div class="pdet card3d" id="pdet" aria-live="polite"></div>
+    <div class="tbtn"><button class="hlbtn2" id="tbtn" aria-expanded="false">Tampilkan tabel lengkap</button></div>
+    <div class="mtx" id="mtx" hidden><table class="mt"><thead><tr><th>Kegiatan/Program</th><th>Tujuan</th><th>Sasaran</th><th>Waktu Pelaksanaan</th><th>Penanggung Jawab</th></tr></thead><tbody id="mtb"></tbody></table></div>
   </div>
   <p class="thanks">Terima kasih</p>
 </section>
@@ -444,13 +463,19 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
   showAct(0);
   /* kendala */
   document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
-  /* HOTS */
-  const SOAL=[['Contoh soal · Menganalisis','Biaya cetak brosur kesehatan dinyatakan B = 2.000x + 50.000, dengan x jumlah lembar. Apa arti angka 2.000 dan 50.000 dalam situasi ini?'],
-    ['Contoh soal · Mengevaluasi','Rina menulis: jika 3x + 5 = 20, maka x = 25/3. Apakah jawaban Rina benar? Jelaskan alasanmu.'],
-    ['Contoh soal · Mencipta','Susunlah satu soal cerita tentang stok obat di klinik sekolah yang dapat diselesaikan dengan persamaan linear, lalu selesaikan.']];
-  const hb=[...document.querySelectorAll('#hots .hrow')];
-  const showH=i=>{hb.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#soal').innerHTML='<span class="k2">'+SOAL[i][0]+'</span>'+SOAL[i][1]};
-  hb.forEach((b,i)=>b.onclick=()=>showH(i));showH(0);
+
+  /* matriks RTL */
+  const MX=[["Sosialisasi &amp; pembentukan tim litnum", "Menyelaraskan program dan membagi peran warga sekolah", "Kepala sekolah, guru, tendik", "Minggu ke-1", "Kepala sekolah &amp; tim litnum"], ["Pelatihan &amp; penyusunan perangkat ajar", "Mengintegrasikan literasi dan numerasi pada mapel", "Guru mata pelajaran/kelas", "Minggu ke-2", "Komunitas belajar sekolah"], ["Pembiasaan membaca &amp; numerasi kontekstual", "Menumbuhkan budaya baca dan nalar hitung sehari-hari", "Siswa seluruh kelas", "Rutin mingguan/harian", "Guru &amp; pustakawan"], ["Lingkungan kaya literasi &amp; numerasi", "Menyediakan media visual dan ruang eksplorasi", "Siswa &amp; guru", "Bulan ke-1 s.d. ke-2", "Tim sarpras &amp; tim litnum"], ["Monitoring, evaluasi &amp; pelaporan", "Mengukur ketercapaian dan menyusun perbaikan", "Seluruh warga sekolah", "Akhir semester", "Kepala sekolah &amp; tim litnum"]];
+  const PCOL=['teal','blue','green','yellow','orange'];
+  const pr=$('#prog'),pb=[];
+  MX.forEach((r,i)=>{const b=document.createElement('button');b.className='pg';b.style.setProperty('--c','var(--'+PCOL[i]+')');b.style.setProperty('--d','var(--'+PCOL[i]+'-d)');
+    b.innerHTML='<span class="ball" style="width:34px;height:34px;font-size:.85em">'+(i+1)+'</span><span class="when">'+r[3]+'</span><b>'+r[0]+'</b>';b.onclick=()=>showP(i);pr.append(b);pb.push(b)});
+  function showP(i){const r=MX[i];pb.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const d=$('#pdet');d.style.setProperty('--c','var(--'+PCOL[i]+')');d.style.setProperty('--d','var(--'+PCOL[i]+'-d)');
+    d.innerHTML='<h3>'+r[0]+'</h3>'+[['Tujuan',r[1]],['Sasaran',r[2]],['Waktu pelaksanaan',r[3]],['Penanggung jawab',r[4]]].map(x=>'<div class="it"><span>'+x[0]+'</span>'+x[1]+'</div>').join('');
+    d.classList.remove('fade');void d.offsetWidth;d.classList.add('fade')}
+  showP(0);
+  $('#mtb').innerHTML=MX.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+  $('#tbtn').onclick=()=>{const o=$('#mtx').hidden;$('#mtx').hidden=!o;$('#tbtn').setAttribute('aria-expanded',o);$('#tbtn').textContent=o?'Sembunyikan tabel':'Tampilkan tabel lengkap'};
   /* foto */
   const modal=$('#modal');let last=null;
   document.querySelectorAll('.zoom').forEach(b=>b.onclick=()=>{last=b;$('#mtitle').textContent=b.dataset.cap;$('#mgal').innerHTML='<figure><img src="'+b.dataset.img+'" alt="'+b.dataset.cap+'" style="aspect-ratio:auto;max-height:70vh;object-fit:contain"></figure>';modal.hidden=false;$('#mclose').focus()});
@@ -470,7 +495,7 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
 /* Huruf kapital judul yang seragam (gaya judul bahasa Indonesia) */
 (function(){
   const SMALL=new Set(['dan','di','ke','dari','yang','untuk','dengan','pada','sebagai','atau','serta','melalui','terhadap','dalam','oleh','bagi','per','para','tentang','tanpa','agar','karena','hingga','antar','atas','akan','sejak','kepada','secara']);
-  const ALL='h3, .card h2, .tab, .stage .t, .ritem > span:nth-child(2), .lkt button, .seg2 button, .chip, .lv, .catbar button, .pos b';
+  const ALL='h3, .pg b, .card h2, .tab, .stage .t, .ritem > span:nth-child(2), .lkt button, .seg2 button, .chip, .lv, .catbar button, .pos b';
   const DIRECT='.cstep, .rbtn, .rbtn2, .hrow > div, .dev, .mile > div, .vrow';
   function tc(str,first){
     return str.replace(/(^|[\s(\/–-])([A-Za-zÀ-ÿ][\wÀ-ÿ'’]*)/g,(m,pre,w,off)=>{
