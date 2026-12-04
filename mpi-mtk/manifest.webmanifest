@@ -1,7 +1,7 @@
 {
   "name": "SPtLDV · SMKS Sentosa",
   "short_name": "SPtLDV Sentosa",
-  "description": "Media pembelajaran interaktif Sistem Pertidaksamaan Linear Dua Variabel untuk kelas XI SMKS Sentosa.",
+  "description": "Media pembelajaran interaktif Sistem Pertidaksamaan Linear Dua Variabel untuk kelas X (Fase E) SMKS Sentosa.",
   "lang": "id",
   "start_url": "./index.html",
   "scope": "./",

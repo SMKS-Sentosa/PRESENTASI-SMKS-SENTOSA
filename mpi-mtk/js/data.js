@@ -91,7 +91,7 @@ window.MPI = window.MPI || {};
     lokasi: 'Cilawu, Garut',
     guru: 'Ima Saktiany, S.Pd., Gr.',
     mapel: 'Matematika',
-    kelas: 'XI',
+    kelas: 'X',
     materi: 'Sistem Pertidaksamaan Linear Dua Variabel (SPtLDV)',
     waktu: '2 JP (2 × 45 menit)',
     model: 'Problem Based Learning (PBL)',

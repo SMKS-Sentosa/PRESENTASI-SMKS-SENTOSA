@@ -14,7 +14,7 @@
         h('div', null,
           h('div', { class: 'school' }, h('img', { src: 'icons/logo.png', alt: 'Logo SMKS Sentosa', width: 64, height: 64 }),
             h('div', null, h('b', null, M.SEKOLAH.nama), h('span', null, 'Guru: ' + M.SEKOLAH.guru), h('span', null, 'Program Peningkatan Kompetensi Numerasi'))),
-          h('span', { class: 'tag' }, '📐 Matematika · Kelas XI'),
+          h('span', { class: 'tag' }, '📐 Matematika · Kelas X'),
           h('h1', { html: 'Unit Produksi <span>Farmasi</span>' }),
           h('p', { class: 'sub' }, 'Belajar Sistem Pertidaksamaan Linear Dua Variabel (SPtLDV) lewat masalah nyata di dunia kesehatan.'),
           h('div', { class: 'row small muted' }, h('span', null, '⏱️ 2 × 45 menit'), h('span', null, '🧩 Problem Based Learning'))),
@@ -52,7 +52,7 @@
       // ---------- identitas ----------
       const p = S.profile || {};
       const nama = h('input', { class: 'input', id: 'fNama', autocomplete: 'name', placeholder: 'Nama lengkap', value: p.nama || '' });
-      const kelas = h('input', { class: 'input', id: 'fKelas', placeholder: 'Contoh: XI TKR 1', value: p.kelas || '' });
+      const kelas = h('input', { class: 'input', id: 'fKelas', placeholder: 'Contoh: X TKR 1', value: p.kelas || '' });
       const kel = h('select', { class: 'input', id: 'fKel' },
         Array.from({ length: 8 }, (_, i) => h('option', { value: i + 1, selected: String(p.kelompok) === String(i + 1) ? true : null }, 'Kelompok ' + (i + 1))));
       const btn = h('button', { class: 'btn btn-primary btn-block' }, S.profile ? '💾 Simpan & Lanjut' : '🚀 Mulai Belajar');
@@ -66,7 +66,7 @@
       btn.onclick = () => {
         const n = nama.value.trim(), k = kelas.value.trim();
         if (n.length < 2) { M.mark(nama, false); nama.focus(); nr.say('Namamu belum diisi nih 🙂', 'bingung', 'bad'); return; }
-        if (k.length < 2) { M.mark(kelas, false); kelas.focus(); nr.say('Kelasnya juga diisi ya, misalnya <b>XI TKR 1</b>.', 'bingung', 'bad'); return; }
+        if (k.length < 2) { M.mark(kelas, false); kelas.focus(); nr.say('Kelasnya juga diisi ya, misalnya <b>X TKR 1</b>.', 'bingung', 'bad'); return; }
         S.profile = { nama: n, kelas: k, kelompok: Number(kel.value) };
         M.mark(nama, true); M.mark(kelas, true);
         nr.say(`Senang berkenalan, <b>${n}</b>! Ayo kita mulai. Tekan <b>Lanjut →</b> di bawah.`, 'bangga', 'ok');
