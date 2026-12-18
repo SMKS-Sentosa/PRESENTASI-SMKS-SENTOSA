@@ -566,6 +566,19 @@ html,body{overflow:hidden}
 .stage16 .gal6{max-width:920px;gap:16px}
 body{background-color:#0B3D27}
 .stage16{background-color:#FBFCF8;background-image:inherit}
+
+.gal4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:1120px;align-self:center;width:100%}
+.gal4 figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.zoom2{border:0;padding:0;background:#fff;cursor:zoom-in;border:5px solid var(--yellow);box-shadow:0 0 0 2px var(--teal),0 14px 24px -14px rgba(11,61,39,.5);transition:transform .15s}
+.zoom2:hover{transform:translateY(-4px)}
+.zoom2 img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.gal4 figcaption{font-size:13px;font-weight:700;color:var(--muted);line-height:1.35}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(6,30,19,.9);display:flex;align-items:center;justify-content:center;gap:12px;padding:16px}
+.lb[hidden]{display:none}
+.lb img{max-width:min(90vw,900px);max-height:84vh;object-fit:contain;border:5px solid var(--yellow)}
+.lb p{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-weight:700}
+.lb button{border:0;border-radius:999px;width:46px;height:46px;font-size:20px;font-weight:800;background:#fff;color:var(--ink);cursor:pointer;flex:none}
+.lb .x{position:absolute;top:14px;right:14px}
 </style>
 </head>
 <body>
@@ -620,12 +633,13 @@ body{background-color:#0B3D27}
 
 <section class="slide" aria-label="Dokumentasi Global Capacity-Building Workshop">
   <div class="head"><span class="pill">Dokumentasi · Jeju, Korea Selatan</span><h2>2026 Global Capacity‑Building <span class="k">Workshop</span></h2><p class="lead">Artificial Intelligence (AI) and Digital Transformation (DX) · <i>&ldquo;From AI Literacy to AI Adoption: Agents, Content, and National Strategy for Education Transformation&rdquo;</i></p><p class="lead" style="font-weight:700;color:var(--teal-d)">24–27 November 2026 · Cheju Halla University, Jeju, Republic of Korea</p></div>
-  <div class="gal6"><div class="ph2">Foto 1 (menyusul)</div><div class="ph2">Foto 2 (menyusul)</div><div class="ph2">Foto 3 (menyusul)</div><div class="ph2">Foto 4 (menyusul)</div><div class="ph2">Foto 5 (menyusul)</div><div class="ph2">Foto 6 (menyusul)</div></div>
+  <div class="gal4"><figure><button class="zoom2" data-i="0"><img src="img/jeju-1.jpg" alt="Foto bersama peserta workshop di Cheju Halla University"></button><figcaption>Foto bersama peserta workshop di Cheju Halla University</figcaption></figure><figure><button class="zoom2" data-i="1"><img src="img/jeju-2.jpg" alt="Suasana kota Jeju, 25 November 2026"></button><figcaption>Suasana kota Jeju, 25 November 2026</figcaption></figure><figure><button class="zoom2" data-i="2"><img src="img/jeju-3.jpg" alt="Di panggung 2026 Global Capacity-Building Workshop on AI/DX"></button><figcaption>Di panggung 2026 Global Capacity-Building Workshop on AI/DX</figcaption></figure><figure><button class="zoom2" data-i="3"><img src="img/jeju-4.jpg" alt="Certificate of Completion dari Cheju Halla University"></button><figcaption>Certificate of Completion dari Cheju Halla University</figcaption></figure></div>
 </section>
 
 </main>
 </div>
 
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto"><button class="x" id="lbx" aria-label="Tutup">✕</button><button id="lbp" aria-label="Foto sebelumnya">←</button><img id="lbi" alt=""><button id="lbn" aria-label="Foto berikutnya">→</button><p id="lbc"></p></div>
 <nav class="status" aria-label="Navigasi slide">
   <button class="nav" id="prev" aria-label="Slide sebelumnya">←</button>
   <div class="dots" id="dots"></div>
@@ -639,6 +653,12 @@ body{background-color:#0B3D27}
   const $=s=>document.querySelector(s);
   const stg=$('#stage');const fit=()=>stg.style.setProperty('--k',Math.min(innerWidth/1280,(innerHeight-56)/720));fit();addEventListener('resize',fit);
   document.querySelectorAll('.hist').forEach(h=>{const b=[...h.querySelectorAll('button')];b.forEach((x,i)=>x.onclick=()=>b.forEach((y,j)=>y.setAttribute('aria-pressed',i===j)))});
+
+  const LB=[...document.querySelectorAll('.zoom2')];let li=0;
+  const lbShow=i=>{li=(i+LB.length)%LB.length;const im=LB[li].querySelector('img');$('#lbi').src=im.src;$('#lbi').alt=im.alt;$('#lbc').textContent=im.alt;$('#lb').hidden=false};
+  LB.forEach((b,i)=>b.onclick=()=>lbShow(i));
+  $('#lbx').onclick=()=>$('#lb').hidden=true;$('#lbp').onclick=()=>lbShow(li-1);$('#lbn').onclick=()=>lbShow(li+1);
+  $('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').hidden=true});
   const v=document.querySelector('.banner video');if(v){v.play&&v.play().catch(()=>{})}
   const deck=$('#deck'),slides=[...deck.children],dots=$('#dots');let cur=0;
   slides.forEach((s,i)=>{const d=document.createElement('button');d.setAttribute('aria-label','Ke slide '+(i+1));d.onclick=()=>go(i);dots.append(d)});
@@ -646,7 +666,7 @@ body{background-color:#0B3D27}
   function mark(){cur=Math.round(deck.scrollLeft/deck.clientWidth);[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===cur));$('#count').textContent=(cur+1)+'/'+slides.length}
   deck.addEventListener('scroll',()=>requestAnimationFrame(mark));mark();
   $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
-  addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+  addEventListener('keydown',e=>{if(!$('#lb').hidden){if(e.key==='Escape')$('#lb').hidden=true;if(e.key==='ArrowRight')lbShow(li+1);if(e.key==='ArrowLeft')lbShow(li-1);return}if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
   $('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 })();
 </script>
