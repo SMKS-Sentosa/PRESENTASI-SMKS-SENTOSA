@@ -7,6 +7,8 @@ Web app presentasi interaktif tindak lanjut Bimtek BOS Kinerja SMKS Sentosa (Cil
 - `p2.html` — Presentasi 2: Implementasi RTL Pasca Bimtek (penguatan literasi dan numerasi).
 - `p3.html` — Presentasi 3: Progres Pelaksanaan SPMI SMKS Sentosa Cilawu.
 - `p4.html` — Bahan ajar: Sistem Pertidaksamaan 2 Variabel (Matematika kelas XI SMK).
+- `p5.html` — Acara Tasyakur dan Tabligh Akbar (spanduk, profil tokoh, dokumentasi).
+- `media/` — video spanduk acara.
 - `img/` — foto dokumentasi dan gambar sampul.
 - `mpi/`, `mpi-bi/`, `mpi-mtk/` — salinan MPI KKA, Bahasa Indonesia, dan Matematika untuk demo langsung di presentasi 1.
 

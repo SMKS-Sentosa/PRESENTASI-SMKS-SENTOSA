@@ -28,7 +28,7 @@ header img{width:clamp(80px,8vw,110px);height:auto}
 h1{margin:0;font-size:clamp(26px,3.2vw,46px);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.12;text-wrap:balance}
 h1 span{color:var(--teal)}
 header p{margin:0;color:var(--muted);max-width:56ch;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
 .card{--c:var(--teal);--d:var(--teal-d);background:var(--bg);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;box-shadow:0 7px 0 var(--line),0 22px 34px -22px rgba(30,42,56,.45);transition:transform .2s,box-shadow .2s;color:inherit;font:inherit}
 .card:nth-child(2){--c:var(--blue);--d:var(--blue-d)}.card:nth-child(3){--c:var(--orange);--d:var(--orange-d)}
 button.card{cursor:pointer}
@@ -105,6 +105,15 @@ footer{text-align:center;color:var(--muted);font-weight:600;font-size:.85em}
         <span class="go">Buka presentasi →</span>
       </div>
     </button>
+    <button class="card" data-open="presentasi-5">
+      <div class="thumb" style="background-image:url(img/thumb-p5.jpg?v=20261218a)" role="img" aria-label="Spanduk Tasyakur dan Tabligh Akbar"></div>
+      <div class="body">
+        <span class="num"><b>5</b>Acara</span>
+        <h2>Tasyakur dan Tabligh Akbar</h2>
+        <p>Peresmian Gedung Revitalisasi dan Isra Mi’raj Nabi Muhammad SAW 1448 H · Garut, 19 Desember 2026.</p>
+        <span class="go">Buka presentasi →</span>
+      </div>
+    </button>
   </div>
   <footer>SMKS Sentosa · Tindak Lanjut Bimtek BOS Kinerja</footer>
 </main>
@@ -116,8 +125,8 @@ footer{text-align:center;color:var(--muted);font-weight:600;font-size:.85em}
 
 <script>
 (function(){
-  const VER='20261205a';
-  const PRES={'presentasi-1':'p1.html?v='+VER,'presentasi-2':'p2.html?v='+VER,'presentasi-3':'p3.html?v='+VER,'presentasi-4':'p4.html?v='+VER};
+  const VER='20261218a';
+  const PRES={'presentasi-1':'p1.html?v='+VER,'presentasi-2':'p2.html?v='+VER,'presentasi-3':'p3.html?v='+VER,'presentasi-4':'p4.html?v='+VER,'presentasi-5':'p5.html?v='+VER};
   const viewer=document.getElementById('viewer'),frame=document.getElementById('vframe'),home=document.getElementById('home'),hub=document.getElementById('hub');
   function show(){
     const key=location.hash.slice(1),src=PRES[key];
